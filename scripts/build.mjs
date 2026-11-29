@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage } from '../template/page.mjs';
+// Template-section clients are rendered by template/page.mjs; "custom" clients bring their own markup (see CLAUDE.md).
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv.slice(2).find((a) => a.startsWith('--client='));
@@ -18,7 +19,9 @@ const clientDir = join(root, 'clients', client);
 if (!existsSync(join(clientDir, 'config.json'))) fail(`No clients/${client}/config.json. Available: ${available.join(', ')}`);
 
 const c = JSON.parse(readFileSync(join(clientDir, 'config.json'), 'utf8'));
-for (const key of ['slug', 'lang', 'hostname', 'title', 'client', 'author', 'dates', 'theme', 'sections']) {
+// Two kinds of client: template sections ("sections") or a hand-made page ("custom": html, css, optional js).
+const required = c.custom ? ['slug', 'lang', 'hostname', 'title', 'client', 'theme', 'custom'] : ['slug', 'lang', 'hostname', 'title', 'client', 'author', 'dates', 'theme', 'sections'];
+for (const key of required) {
   if (c[key] === undefined) fail(`clients/${client}/config.json: missing "${key}"`);
 }
 if (c.slug !== client) fail(`clients/${client}/config.json: "slug" is "${c.slug}", expected "${client}"`);
@@ -27,17 +30,60 @@ const labelsPath = join(root, 'template', `labels.${c.lang}.json`);
 if (!existsSync(labelsPath)) fail(`No template/labels.${c.lang}.json for language "${c.lang}"`);
 const L = { ...JSON.parse(readFileSync(labelsPath, 'utf8')), ...(c.labels || {}) };
 
-const css = readFileSync(join(root, 'template', 'style.css'), 'utf8')
-  .replace('--brand: #0f5c3a', `--brand: ${c.theme.brand}`)
-  .replace('--brand-dark: #0a3f28', `--brand-dark: ${c.theme.brandDark}`)
-  .replace('--tint: #e4f1ea', `--tint: ${c.theme.tint}`);
-
-const page = renderPage(c, L);
 const out = join(root, 'dist');
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'index.html'), page.html(css));
-cpSync(join(root, 'template', 'fonts'), join(out, 'fonts'), { recursive: true });
+let html;
+let hasScript = false;
+if (c.custom) {
+  // Hand-made page: the client folder provides body markup, CSS and optional JS. The build adds the shared <head>
+  // (noindex, CSP-compatible structure) and checks the rules below, so a custom page cannot drift from them.
+  const read = (rel) => readFileSync(join(clientDir, rel), 'utf8');
+  const body = read(c.custom.html);
+  const css = read(c.custom.css);
+  const js = c.custom.js ? read(c.custom.js) : '';
+  const rules = [
+    [/<script\b/i.test(body), `${c.custom.html}: no <script> in the markup; put code in "custom.js"`],
+    [/<link\b|<html\b|<head\b|<body\b/i.test(body), `${c.custom.html}: body markup only (the build writes <head>)`],
+    [/\s(src|srcset|poster)\s*=\s*["']?(https?:)?\/\//i.test(body), `${c.custom.html}: external images or media; put files in assets/`],
+    [/@import|url\(\s*["']?(https?:)?\/\//i.test(css), `${c.custom.css}: external CSS or fonts; self-host them in assets/`],
+    [/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|https?:\/\//.test(js), `${c.custom.js}: the page must not contact any server`],
+    [/\son[a-z]+\s*=/i.test(body), `${c.custom.html}: no inline event handlers (onclick=...); attach them in the JS`],
+  ];
+  for (const [bad, msg] of rules) if (bad) fail(msg);
+  hasScript = !!js;
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  if (js) writeFileSync(join(out, 'app.js'), js);
+  html = `<!doctype html>
+<html lang="${c.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="${c.theme.brand}">
+<title>${c.title.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch])}</title>
+<link rel="canonical" href="https://${c.hostname}/">
+<style>${css}</style>
+${js ? '<script src="app.js" defer></script>' : ''}
+</head>
+<body>
+<!--email_off-->
+${body}
+<!--/email_off-->
+</body>
+</html>
+`;
+} else {
+  const css = readFileSync(join(root, 'template', 'style.css'), 'utf8')
+    .replace('--brand: #0f5c3a', `--brand: ${c.theme.brand}`)
+    .replace('--brand-dark: #0a3f28', `--brand-dark: ${c.theme.brandDark}`)
+    .replace('--tint: #e4f1ea', `--tint: ${c.theme.tint}`);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  html = renderPage(c, L).html(css);
+  cpSync(join(root, 'template', 'fonts'), join(out, 'fonts'), { recursive: true });
+}
+writeFileSync(join(out, 'index.html'), html);
 if (existsSync(join(clientDir, 'assets'))) cpSync(join(clientDir, 'assets'), join(out, 'assets'), { recursive: true, filter: (p) => !p.endsWith('.gitkeep') });
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 // Read by functions/_middleware.js to label the password page. Served only through the gate.
@@ -47,12 +93,11 @@ writeFileSync(join(out, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; img-src 'self' data:; font-src 'self';${hasScript ? " script-src 'self';" : ''} style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 `);
 
 // Safety checks on the output.
-const html = readFileSync(join(out, 'index.html'), 'utf8');
-if (!html.includes('<meta name="robots" content="noindex, nofollow">')) fail('Built page is missing the noindex meta tag');
+if (!readFileSync(join(out, 'index.html'), 'utf8').includes('<meta name="robots" content="noindex, nofollow">')) fail('Built page is missing the noindex meta tag');
 for (const other of available.filter((x) => x !== client)) {
   if (existsSync(join(out, other))) fail(`Output contains a folder named after another client: ${other}`);
 }

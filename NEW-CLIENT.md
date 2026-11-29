@@ -1,6 +1,7 @@
 # Adding a client proposal
 
 1. **Create the folder:** `npm run new-client -- <name>` (lowercase, e.g. `dpgi`). This creates `clients/<name>/`.
+   For a hand-made page instead of the template, see "Two kinds of client" in CLAUDE.md (example: `clients/dpgi/`).
 2. **Fill `clients/<name>/config.json`:** replace every "À COMPLÉTER". Keep fees, budget and terms as "À définir ensemble"
    unless agreed with the client. Check `hostname` is `<name>.offers.mbayediouf.com` (or `<name>-offers.mbayediouf.com`
    if the certificate check in DEPLOY.md failed).

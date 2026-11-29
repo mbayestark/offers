@@ -1,0 +1,283 @@
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>mbayediouf</a>
+  <nav aria-label="Sections"><a href="#solutions">Maquettes</a><a href="#existant">Existant</a><a href="#securite">Sécurité</a><a href="#suite">Prochaine étape</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <p class="eyebrow">Proposition préparée pour la DPGI</p>
+  <h1>Six outils numériques pour prévenir, suivre et gérer les inondations</h1>
+  <p class="lead">Des maquettes interactives pour voir concrètement ce que chaque outil ferait, du signalement par les habitants jusqu’au suivi des travaux, des équipements et des rapports.</p>
+  <div class="hero-cta"><a class="btn primary" href="#solutions">Essayer les maquettes</a><a class="btn ghost" href="#demarrage">Par où commencer</a></div>
+  <p class="byline">Mbaye N. Diouf · Génie informatique, DAUST · mbayediouf.com</p>
+</div></section>
+
+<div class="wrap notice"><p><b>Maquettes illustratives.</b> Tous les lieux, chiffres, noms et alertes affichés sont fictifs. Ils servent à montrer le fonctionnement, pas à décrire la situation réelle de la DPGI.</p></div>
+
+<main class="wrap" id="main">
+<section class="block" id="solutions">
+  <div class="sec-h"><h2>Les six maquettes</h2><p>Cliquez, filtrez, déplacez les curseurs : chaque maquette réagit. Les trois premières servent la population et la décision, les trois dernières servent le travail interne de la direction.</p></div>
+
+  <div class="tabs" role="tablist" aria-label="Maquettes">
+    <span class="grp" aria-hidden="true">Terrain</span>
+    <button class="tab" role="tab" id="t-signalement" aria-controls="p-signalement" data-t="signalement"><span class="n">1</span>Signalement citoyen</button>
+    <button class="tab" role="tab" id="t-carte" aria-controls="p-carte" data-t="carte"><span class="n">2</span>Carte opérationnelle</button>
+    <button class="tab" role="tab" id="t-capteurs" aria-controls="p-capteurs" data-t="capteurs"><span class="n">3</span>Capteurs LoRa</button>
+    <span class="grp" aria-hidden="true">Interne</span>
+    <button class="tab" role="tab" id="t-ouvrages" aria-controls="p-ouvrages" data-t="ouvrages"><span class="n">4</span>Ouvrages et travaux</button>
+    <button class="tab" role="tab" id="t-logistique" aria-controls="p-logistique" data-t="logistique"><span class="n">5</span>Équipements</button>
+    <button class="tab" role="tab" id="t-rapports" aria-controls="p-rapports" data-t="rapports"><span class="n">6</span>Rapports et courrier</button>
+  </div>
+
+  <!-- 1 SIGNALEMENT -->
+  <div class="panel" id="p-signalement" role="tabpanel" aria-labelledby="t-signalement">
+    <aside class="info">
+      <span class="tag">Terrain · Phase 1</span>
+      <h3>Signalement citoyen et tableau de bord</h3>
+      <p>Les habitants signalent une inondation depuis leur téléphone. La direction voit tout sur une carte et suit la réponse.</p>
+      <h4>Le besoin</h4><p>Savoir où l’eau monte, en temps réel, sans attendre les remontées par téléphone ou par courrier.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Formulaire court : type, secteur, hauteur d’eau, photo, position</li><li>Carte et liste des signalements, avec statut</li><li>Prévu : français et wolof, mode hors-ligne, SMS ou WhatsApp</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Délai entre signalement et prise en charge</li><li>Part des signalements traités</li><li>Secteurs les plus signalés</li></ul>
+      <div class="meta"><span class="pill">Complexité : moyenne</span><span class="pill">Données : générées par l’outil</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Application citoyenne et tableau de bord (démo)</span></div>
+      <div class="mock-in">
+        <div class="row2 w1">
+          <div class="phone"><div class="phone-bar">Signaler une inondation</div>
+            <div class="phone-body">
+              <label class="l" id="m1-type-l">Que voyez-vous ?</label>
+              <div class="chips" id="m1-type" role="group" aria-labelledby="m1-type-l"><button class="chip" aria-pressed="true">Route inondée</button><button class="chip" aria-pressed="false">Maison touchée</button><button class="chip" aria-pressed="false">Canal bouché</button></div>
+              <label class="l" for="m1-sec">Secteur</label>
+              <select id="m1-sec"></select>
+              <label class="l" for="m1-niv">Hauteur d’eau</label>
+              <select id="m1-niv"><option>Chevilles</option><option>Genoux</option><option>Taille ou plus</option></select>
+              <label class="l" for="m1-photo">Photo</label>
+              <button class="btn sm" id="m1-photo" type="button">+ Ajouter une photo</button>
+              <div class="gps">● Position détectée (simulée)</div>
+              <button class="btn primary" id="m1-send" type="button">Envoyer le signalement</button>
+            </div></div>
+          <div>
+            <div class="kpis" id="m1-k"></div>
+            <svg class="map" viewBox="110 70 460 230" id="m1-map" role="img" aria-label="Carte de la région de Dakar avec des signalements fictifs"></svg>
+            <p class="attr">Fond de carte réel (limites administratives). Positions et signalements fictifs.</p>
+            <div class="chips" style="margin:12px 0 8px" id="m1-f"></div>
+            <div class="scroll"><table><thead><tr><th>Réf.</th><th>Signalement</th><th>Statut</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="m1-list"></tbody></table></div>
+          </div>
+        </div>
+      </div></div>
+  </div>
+
+  <!-- 2 CARTE -->
+  <div class="panel" id="p-carte" role="tabpanel" aria-labelledby="t-carte">
+    <aside class="info">
+      <span class="tag">Terrain · Phase 2</span>
+      <h3>Carte opérationnelle</h3>
+      <p>Une carte qui réunit, sur le même écran, la couche de risque du SIG de la DPGI, la vigilance météo, les signalements et les ouvrages.</p>
+      <h4>Le besoin</h4><p>Voir d’un coup d’œil où agir en priorité, sans passer d’un outil à l’autre.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Affiche la couche des zones inondables du SIG existant comme fond (sans refaire la cartographie)</li><li>Ajoute la vigilance de l’ANACIM, les signalements et les ouvrages</li><li>Clic sur un secteur : signalements ouverts, ouvrages, matériel déployé</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Temps pour décider où envoyer le matériel</li><li>Points chroniques couverts par un ouvrage</li></ul>
+      <div class="meta"><span class="pill">Complexité : faible à moyenne</span><span class="pill">Données : SIG DPGI, ANACIM, outils 1, 4 et 5</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Carte opérationnelle (démo, fond de carte réel, données fictives)</span></div>
+      <div class="mock-in">
+        <div class="row2">
+          <div>
+            <label class="l" style="margin-top:0" id="m2-ly-l">Couches</label>
+            <div class="chips" id="m2-ly" role="group" aria-labelledby="m2-ly-l"><button class="chip" aria-pressed="true" data-l="flo">Zones inondables (illustration)</button><button class="chip" aria-pressed="true" data-l="rep">Signalements</button><button class="chip" aria-pressed="true" data-l="ouv">Ouvrages</button><button class="chip" aria-pressed="false" data-l="vig">Vigilance ANACIM (simulée)</button></div>
+            <div class="box" style="margin-top:14px" id="m2-info" aria-live="polite"><h5>Secteur sélectionné</h5><p>Cliquez sur un secteur de la carte.</p></div>
+          </div>
+          <div>
+            <svg class="map" id="m2-map" viewBox="150 70 360 205" role="img" aria-label="Carte opérationnelle de la région de Dakar"></svg>
+            <div class="legend"><span><i style="background:#9cc4e6;border-style:dashed"></i>zone inondable (illustration)</span><span><i style="background:#d4443f;border-radius:50%"></i>signalements ouverts</span><span><i style="background:#2f9e5b"></i>ouvrage (couleur = état)</span><span><i style="background:#f6d6d2"></i>vigilance simulée</span></div>
+            <p class="attr">Fond de carte réel (limites administratives geoBoundaries, CC BY 4.0). La couche « zones inondables » est une illustration : elle serait remplacée par la couche officielle du SIG de la DPGI.</p>
+          </div>
+        </div>
+      </div></div>
+  </div>
+
+  <!-- 3 CAPTEURS -->
+  <div class="panel" id="p-capteurs" role="tabpanel" aria-labelledby="t-capteurs">
+    <aside class="info">
+      <span class="tag">Terrain · Phase 3</span>
+      <h3>Capteurs de niveau d’eau (LoRa)</h3>
+      <p>Des capteurs autonomes dans les canaux et bassins envoient le niveau d’eau, avec des alertes automatiques.</p>
+      <h4>Le besoin</h4><p>Être prévenu avant le débordement, et savoir quels ouvrages se remplissent le plus vite.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Niveau d’eau en continu, avec seuils de vigilance et d’alerte</li><li>Alertes SMS à l’astreinte</li><li>Complète la pluie mesurée par l’ANACIM : ici, on mesure l’eau dans le réseau</li><li>Pilote proposé sur un seul site, pour valider avant d’étendre</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Préavis moyen avant débordement</li><li>Disponibilité des capteurs</li></ul>
+      <div class="meta"><span class="pill">Complexité : élevée (matériel)</span><span class="pill">Données : à installer</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Supervision des capteurs (simulation)</span></div>
+      <div class="mock-in">
+        <div class="box" style="margin-bottom:12px">
+          <h5>Simuler la pluie : <span id="m3-rv">0</span> mm/h</h5>
+          <input type="range" id="m3-rain" min="0" max="100" value="0" aria-label="Intensité de la pluie">
+          <div class="chips" style="margin-top:8px"><button class="chip" id="m3-storm" type="button">Simuler un orage</button><button class="chip" id="m3-calm" type="button">Retour au calme</button></div>
+        </div>
+        <div class="sens" id="m3-grid"></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>normal</span><span><i style="background:var(--warn)"></i>vigilance (60 %)</span><span><i style="background:var(--bad)"></i>alerte (80 %)</span></div>
+        <h5 style="margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">SMS d’alerte envoyés</h5>
+        <div class="alerts" id="m3-al"><span style="color:var(--muted);font-size:13px">Aucune alerte pour l’instant.</span></div>
+      </div></div>
+  </div>
+
+  <!-- 4 OUVRAGES -->
+  <div class="panel" id="p-ouvrages" role="tabpanel" aria-labelledby="t-ouvrages">
+    <aside class="info">
+      <span class="tag">Interne · Phase 1</span>
+      <h3>Suivi des ouvrages et des travaux</h3>
+      <p>Un registre unique des canaux, bassins, stations de pompage et collecteurs, avec l’état, l’entretien et l’avancement des travaux.</p>
+      <h4>Le besoin</h4><p>Remplacer les tableurs et les cahiers par une vue partagée de ce qui existe, de son état et de ce qui est en chantier.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Fiche par ouvrage : état, dernier entretien, secteur</li><li>Travaux liés : avancement et budget consommé</li><li>Base commune pour la carte et les équipements</li><li>Import possible des données de l’ONAS (curage, stations) plutôt que ressaisie</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Ouvrages avec entretien à jour</li><li>Travaux en retard</li><li>Budget consommé par rapport au prévu</li></ul>
+      <div class="meta"><span class="pill">Complexité : faible</span><span class="pill">Données : registre DPGI à importer</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Registre des ouvrages (démo)</span></div>
+      <div class="mock-in">
+        <div class="kpis" id="m4-k"></div>
+        <div class="chips" id="m4-f" style="margin-bottom:10px"></div>
+        <div class="row2 w2">
+          <div class="scroll"><table><thead><tr><th>Ouvrage</th><th>Secteur</th><th>État</th><th>Travaux</th></tr></thead><tbody id="m4-list"></tbody></table></div>
+          <div class="box" id="m4-det" aria-live="polite"><h5>Détail</h5><p>Cliquez sur un ouvrage.</p></div>
+        </div>
+      </div></div>
+  </div>
+
+  <!-- 5 LOGISTIQUE -->
+  <div class="panel" id="p-logistique" role="tabpanel" aria-labelledby="t-logistique">
+    <aside class="info">
+      <span class="tag">Interne · Phase 1</span>
+      <h3>Équipements et logistique de crise</h3>
+      <p>L’inventaire des motopompes, camions et groupes électrogènes, avec leur position, leur état et leur carburant.</p>
+      <h4>Le besoin</h4><p>Savoir en quelques secondes quel matériel est disponible, où il est, et quels secteurs ne sont pas couverts pendant l’hivernage.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Statut : disponible, déployé, en panne</li><li>Déploiement vers un secteur en un clic</li><li>Couverture des besoins par secteur</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Temps de mise en place d’une pompe</li><li>Taux de matériel disponible</li><li>Besoins non couverts</li></ul>
+      <div class="meta"><span class="pill">Complexité : faible</span><span class="pill">Données : inventaire à saisir</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Gestion du matériel (démo)</span></div>
+      <div class="mock-in">
+        <div class="kpis" id="m5-k"></div>
+        <div class="row2 w2">
+          <div class="scroll"><table><thead><tr><th>Matériel</th><th>Statut</th><th>Lieu</th><th>Carb.</th><th>Action</th></tr></thead><tbody id="m5-list"></tbody></table></div>
+          <div class="box"><h5>Besoins par secteur</h5><div class="cover" id="m5-cov"></div></div>
+        </div>
+      </div></div>
+  </div>
+
+  <!-- 6 RAPPORTS -->
+  <div class="panel" id="p-rapports" role="tabpanel" aria-labelledby="t-rapports">
+    <aside class="info">
+      <span class="tag">Interne · Phase 2</span>
+      <h3>Rapports et courrier</h3>
+      <p>Le suivi du courrier et des rapports de terrain, de la réception à la validation, avec un rapport de synthèse généré automatiquement.</p>
+      <h4>Le besoin</h4><p>Ne plus perdre de temps à consolider les rapports à la main, et voir ce qui est en retard.</p>
+      <h4>Ce que fait l’outil</h4>
+      <ul><li>Chaque document passe par quatre étapes</li><li>Alertes sur les échéances dépassées</li><li>Synthèse hebdomadaire prête à envoyer</li><li>Prévu : lecture automatique de documents en français</li></ul>
+      <h4>Indicateurs de succès</h4>
+      <ul><li>Documents traités dans les délais</li><li>Temps passé à produire le rapport hebdomadaire</li></ul>
+      <div class="meta"><span class="pill">Complexité : moyenne</span><span class="pill">Données : processus actuel à cartographier</span></div>
+    </aside>
+    <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>Courrier et rapports (démo)</span></div>
+      <div class="mock-in">
+        <div class="kpis" id="m6-k"></div>
+        <div class="scroll"><table><thead><tr><th>Réf.</th><th>Objet</th><th>Avancement</th><th>Échéance</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="m6-list"></tbody></table></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px"><button class="btn primary" id="m6-gen" type="button">Générer le rapport hebdomadaire</button><button class="btn" id="m6-copy" type="button">Copier</button></div>
+        <pre class="rep" id="m6-rep" aria-live="polite">Cliquez sur « Générer » pour voir la synthèse produite à partir des données ci-dessus.</pre>
+      </div></div>
+  </div>
+</section>
+
+<section class="block" id="existant">
+  <div class="sec-h"><h2>S’appuyer sur l’existant</h2><p>Ces outils ne remplacent pas ce que la DPGI, l’ANACIM et l’ONAS font déjà : ils relient leurs informations au travail quotidien. Les éléments ci-dessous viennent de sources publiques et sont à confirmer avec chaque institution.</p></div>
+  <div class="cards3">
+    <div class="card"><h3>DPGI : SIG et géoportail</h3>
+      <h4>Ce qui existe</h4>
+      <p>Dans le cadre du PGIIS, la DPGI s’appuie sur une cartographie nationale du risque d’inondation, un SIG fondé sur des logiciels libres et un géoportail, avec un affinement sur sept zones pilotes. Une étude d’alerte précoce et de gestion de crise a aussi été clôturée en décembre 2025.</p>
+      <h4>Ce que ferait l’outil</h4>
+      <ul><li>Reprendre la couche du SIG comme fond de la carte opérationnelle</li><li>Ne pas refaire les cartes de risque</li></ul>
+      <p class="tbc">À confirmer : format d’export de la couche et état d’avancement de l’alerte précoce.</p>
+    </div>
+    <div class="card"><h3>ANACIM : météo et vigilance</h3>
+      <h4>Ce qui existe</h4>
+      <p>Bulletins météo à très courte échéance et bulletins spéciaux, prévisions saisonnières, et vigilance par département (une vigilance rouge a par exemple concerné Dakar, Guédiawaye et Pikine en septembre 2026). Le conseil interministériel du 3 juillet 2026 évoque aussi le renforcement de réseaux automatiques d’observation de la pluie, en appui à la DPGI.</p>
+      <h4>Ce que ferait l’outil</h4>
+      <ul><li>Afficher la vigilance sur la carte et relever automatiquement les besoins en matériel</li><li>Comparer la pluie mesurée aux niveaux d’eau des capteurs</li></ul>
+      <p class="tbc">À confirmer : accès aux données (bulletins publics ou flux automatique) et institution chargée des nouveaux pluviomètres.</p>
+    </div>
+    <div class="card"><h3>ONAS : drainage et pompage</h3>
+      <h4>Ce qui existe</h4>
+      <p>L’ONAS est l’opérateur principal du drainage des eaux pluviales. Chaque année, il mène des opérations avant l’hivernage (curage des canalisations, entretien des stations de pompage), déploie des camions de pompage pendant les pluies et rend compte de ses interventions. Fin juin 2026, il annonçait 50 % du curage réalisé à Dakar et Pikine.</p>
+      <h4>Ce que ferait l’outil</h4>
+      <ul><li>Importer l’avancement du curage et l’état des stations dans le registre des ouvrages</li><li>Voir dans une même vue le matériel de la DPGI et celui de l’ONAS</li><li>Préparer le bilan après la pluie à partir des données</li></ul>
+      <p class="tbc">À confirmer : partage de données entre l’ONAS et la DPGI, et outils déjà utilisés par l’ONAS.</p>
+    </div>
+  </div>
+  <p class="srcs">Sources publiques :
+    <a href="https://www.pseau.org/outils/ouvrages/dpgi_lettre_d_information_du_pgiis_n_1_2023.pdf" rel="noopener noreferrer" target="_blank">Lettre d’information du PGIIS n° 1</a>
+    <a href="https://seneweb.com/fr/news/Video/towards-risk-reduction-closure-of-the-early-warning-and-crisis-management-project-in-senegal_n_476097.html" rel="noopener noreferrer" target="_blank">Clôture du projet d’alerte précoce</a>
+    <a href="https://fr.apanews.net/senegal/senegal-lanacim-alerte-sur-de-fortes-pluies-du-24-au-26-septembre/" rel="noopener noreferrer" target="_blank">Vigilance ANACIM, septembre 2026</a>
+    <a href="https://www.vie-publique.sn/actualites/418/conseil-interministeriel-sur-la-prevention-et-la-gestion-des-inondations-senegal" rel="noopener noreferrer" target="_blank">Conseil interministériel du 3 juillet 2026</a>
+    <a href="https://www.thegpsc.org/sites/gpsc/files/note-capitalisation-progep-05-web-191204.pdf" rel="noopener noreferrer" target="_blank">Rôle de l’ONAS (PROGEP)</a>
+    <a href="https://fr.allafrica.com/stories/202606300205.html" rel="noopener noreferrer" target="_blank">Curage à Dakar et Pikine, juin 2026</a></p>
+</section>
+
+<section class="block" id="demarrage">
+  <div class="sec-h"><h2>Par où commencer</h2><p>Je propose d’avancer par étapes, en commençant par ce qui apporte le plus vite de la valeur avec le moins de dépendances.</p></div>
+  <div class="phases">
+    <div class="ph"><span class="k">Phase 1</span><h3>Les bases</h3><ul><li>Signalement citoyen et tableau de bord</li><li>Registre des ouvrages et travaux</li><li>Équipements et logistique</li></ul><p style="font-size:13.5px;color:var(--muted);margin-top:10px">Les deux derniers partagent le même registre.</p></div>
+    <div class="ph"><span class="k">Phase 2</span><h3>L’analyse</h3><ul><li>Carte opérationnelle, branchée au SIG de la DPGI</li><li>Rapports et courrier</li></ul><p style="font-size:13.5px;color:var(--muted);margin-top:10px">S’appuie sur les données collectées en phase 1.</p></div>
+    <div class="ph"><span class="k">Phase 3</span><h3>Le pilote matériel</h3><ul><li>Capteurs de niveau d’eau sur un site</li><li>Extension si le pilote est concluant</li></ul><p style="font-size:13.5px;color:var(--muted);margin-top:10px">Un seul site au départ, pour limiter le risque.</p></div>
+  </div>
+</section>
+
+<section class="block" id="securite">
+  <div class="sec-h"><h2>Données et sécurité</h2><p>Certaines de ces données sont sensibles : positions de signalements, photos, ménages touchés. Voici ce que je propose, et ce qui reste à décider ensemble. Ce sont des engagements de conception, pas des certifications.</p></div>
+  <div class="two">
+    <div class="card"><h3>Mesures prévues</h3>
+      <ul>
+        <li><b>Collecte minimale :</b> un signalement ne demande ni nom ni compte, le numéro de téléphone est facultatif.</li>
+        <li><b>Photos :</b> consigne d’éviter de photographier des personnes, avec floutage à étudier.</li>
+        <li><b>Accès par rôle :</b> agent, responsable, administrateur, avec un journal des actions.</li>
+        <li><b>Chiffrement :</b> connexions en HTTPS, données chiffrées au repos selon l’hébergeur retenu.</li>
+        <li><b>Sauvegardes et sortie des données :</b> export en formats ouverts (CSV, GeoJSON), pour que la DPGI garde ses données et puisse changer de prestataire.</li>
+        <li><b>Contre les abus :</b> limite du nombre de signalements, validation avant tout affichage public, aucune donnée personnelle visible du public.</li>
+        <li><b>Capteurs :</b> alimentation, antivol et accès aux appareils étudiés dès le pilote.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>À décider avec la DPGI</h3>
+      <ul>
+        <li>Où héberger les données (au Sénégal ou ailleurs) et qui administre l’hébergement.</li>
+        <li>Qui est propriétaire des données et du code, et ce que prévoit le contrat à la fin de la mission.</li>
+        <li>Combien de temps conserver les signalements et les photos.</li>
+        <li>Les obligations liées à la loi sénégalaise sur les données personnelles, dont une éventuelle déclaration auprès de la CDP (à vérifier).</li>
+        <li>Le classement des données : publiques, internes ou sensibles (par exemple la localisation des ménages sinistrés).</li>
+        <li>Un audit de sécurité avant toute mise en ligne réelle.</li>
+      </ul>
+      <p class="tbc">Ces maquettes ne contiennent aucune donnée réelle et n’enregistrent rien : tout est simulé dans votre navigateur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="suite">
+  <div class="sec-h"><h2>Prochaine étape</h2></div>
+  <div>
+    <div class="card"><h3>Un atelier de cadrage</h3>
+      <p style="margin-bottom:8px">Une rencontre pour confirmer ce qui compte vraiment pour la direction, avant tout développement. Pour la préparer, il m’aiderait de voir :</p>
+      <ul><li>Comment les ouvrages et les travaux sont suivis aujourd’hui</li><li>Les données existantes : historique des inondations, cartes, inventaire</li><li>Le circuit actuel du courrier et des rapports</li><li>Les outils déjà en place, pour ne pas les dupliquer</li></ul>
+      <p style="margin-top:12px"><b>Contact :</b> <a href="mailto:mbaye@mbayediouf.com">mbaye@mbayediouf.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Proposition non contractuelle · Maquettes et données fictives · Fonds de carte : limites administratives geoBoundaries (CC BY 4.0) · © Mbaye Diouf · mbayediouf.com</div></footer>
+<div class="toast" id="toast" role="status"></div>

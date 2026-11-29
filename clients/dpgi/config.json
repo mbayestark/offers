@@ -1,0 +1,15 @@
+{
+  "slug": "dpgi",
+  "lang": "fr",
+  "hostname": "dpgi.offers.mbayediouf.com",
+  "title": "Outils numériques pour la prévention et la gestion des inondations · Proposition · Mbaye Diouf",
+  "client": {
+    "name": "DPGI"
+  },
+  "theme": { "brand": "#0b5fa5", "brandDark": "#08457a", "tint": "#e6f0f9" },
+  "custom": {
+    "html": "content/index.html",
+    "css": "content/style.css",
+    "js": "content/app.js"
+  }
+}

@@ -21,6 +21,14 @@ Cloudflare Pages project at `<client>.offers.mbayediouf.com`. It is NOT where cl
    The CSP in `_headers` enforces this; extend it only if the owner asks.
 9. **Accessibility:** real labels, buttons are links or `<button>`, contrast ≥ 4.5:1, status never by color alone.
 
+## Two kinds of client
+- **Template clients** (e.g. `cifod`): `config.json` with `sections`, rendered by `template/page.mjs`. Preferred.
+- **Custom clients** (e.g. `dpgi`): `config.json` with `"custom": { "html", "css", "js" }` pointing to files in
+  `clients/<name>/content/`. Use only when the proposal needs its own design or interactive mock-ups.
+  The build adds the shared `<head>` (noindex, canonical) and refuses: `<script>` in the markup, inline `on…=` handlers,
+  external CSS/fonts/images, and any network call in the JS (`fetch`, `http(s)://`…). Fonts go in `clients/<name>/assets/fonts/`.
+  The JS is served as `app.js` with CSP `script-src 'self'`; mock-ups must run entirely in the browser with fictional data.
+
 ## Layout
 - `template/page.mjs` section renderers: `hero`, `cards`, `gallery`, `timeline`, `list`, `facts`, `steps`, `contact`.
   Card icons: see `ICONS` in the same file.
