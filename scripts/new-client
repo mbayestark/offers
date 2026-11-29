@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+// Create clients/<name>/ from template/starter/.
+//   npm run new-client -- <name>      (or: node scripts/new-client <name>)
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const name = (process.argv[2] || '').replace(/^--client=/, '').trim();
+if (!/^[a-z0-9-]+$/.test(name)) {
+  console.error('Usage: npm run new-client -- <name>   (lowercase letters, digits and dashes, e.g. dpgi)');
+  process.exit(1);
+}
+const dest = join(root, 'clients', name);
+if (existsSync(dest)) {
+  console.error(`clients/${name} already exists. Nothing changed.`);
+  process.exit(1);
+}
+cpSync(join(root, 'template', 'starter'), dest, { recursive: true });
+const configPath = join(dest, 'config.json');
+writeFileSync(configPath, readFileSync(configPath, 'utf8').replaceAll('__CLIENT__', name));
+console.log(`Created clients/${name}/. Next: edit clients/${name}/config.json, add screenshots to clients/${name}/assets/, then npm run build -- --client=${name}`);
+console.log('Checklist: NEW-CLIENT.md');

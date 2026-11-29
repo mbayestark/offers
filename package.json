@@ -1,0 +1,12 @@
+{
+  "name": "offers",
+  "private": true,
+  "type": "module",
+  "description": "Static, per-client proposal pages for Cloudflare Pages",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "new-client": "node scripts/new-client",
+    "preview": "npx --yes serve dist"
+  }
+}

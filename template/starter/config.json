@@ -1,0 +1,90 @@
+{
+  "slug": "__CLIENT__",
+  "lang": "fr",
+  "hostname": "__CLIENT__.offers.mbayediouf.com",
+  "title": "Proposition · À COMPLÉTER",
+  "client": {
+    "name": "À COMPLÉTER (nom court, affiché en haut)",
+    "fullName": "À COMPLÉTER (nom complet de l’organisation)",
+    "audience": "À COMPLÉTER (ex. : Direction générale)"
+  },
+  "author": {
+    "name": "Mbaye Diouf",
+    "role": "",
+    "email": "",
+    "whatsapp": ""
+  },
+  "dates": {
+    "prepared": "2026-01-01",
+    "status": "Proposition, à discuter"
+  },
+  "theme": { "brand": "#0f5c3a", "brandDark": "#0a3f28", "tint": "#e4f1ea" },
+  "footer": "Document confidentiel préparé pour {client} · {date}. Les captures d’écran utilisent uniquement des données fictives.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "Proposition pour À COMPLÉTER",
+      "heading": "À COMPLÉTER : la promesse en une phrase",
+      "lead": "À COMPLÉTER : le problème et ce que vous proposez, en deux ou trois phrases.",
+      "note": "Toutes les captures de cette page utilisent des données fictives."
+    },
+    {
+      "type": "cards",
+      "id": "constat",
+      "nav": "Constat",
+      "eyebrow": "Le constat",
+      "heading": "À COMPLÉTER",
+      "items": [
+        { "icon": "clipboard", "title": "À COMPLÉTER", "text": "À COMPLÉTER" },
+        { "icon": "wallet", "title": "À COMPLÉTER", "text": "À COMPLÉTER" },
+        { "icon": "chat", "title": "À COMPLÉTER", "text": "À COMPLÉTER" }
+      ]
+    },
+    {
+      "type": "cards",
+      "id": "solution",
+      "nav": "Solution",
+      "eyebrow": "La solution",
+      "heading": "À COMPLÉTER",
+      "items": [
+        { "icon": "check", "title": "À COMPLÉTER", "text": "À COMPLÉTER" },
+        { "icon": "form", "title": "À COMPLÉTER", "text": "À COMPLÉTER" },
+        { "icon": "download", "title": "À COMPLÉTER", "text": "À COMPLÉTER" }
+      ]
+    },
+    {
+      "type": "timeline",
+      "id": "etapes",
+      "nav": "Étapes",
+      "eyebrow": "Le déroulé",
+      "heading": "Feuille de route",
+      "startAt": 1,
+      "items": [
+        { "label": "Étape 1", "title": "À COMPLÉTER", "text": "À COMPLÉTER", "when": "À définir ensemble" },
+        { "label": "Étape 2", "title": "À COMPLÉTER", "text": "À COMPLÉTER", "when": "À définir ensemble" },
+        { "label": "Étape 3", "title": "À COMPLÉTER", "text": "À COMPLÉTER", "when": "À définir ensemble" }
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "conditions",
+      "nav": "Conditions",
+      "eyebrow": "Les conditions",
+      "heading": "Conditions",
+      "items": [
+        { "label": "Budget", "value": "À définir ensemble" },
+        { "label": "Calendrier", "value": "À définir ensemble" },
+        { "label": "Hébergement et propriété des données", "value": "À définir ensemble" }
+      ]
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "eyebrow": "Contact",
+      "heading": "Parlons-en",
+      "text": "Pour toute question sur cette proposition :",
+      "shareSubject": "Proposition",
+      "shareBody": "Voici la proposition :"
+    }
+  ]
+}

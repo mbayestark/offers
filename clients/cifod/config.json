@@ -1,0 +1,286 @@
+{
+  "slug": "cifod",
+  "lang": "fr",
+  "hostname": "cifod.offers.mbayediouf.com",
+  "title": "Proposition · Plateforme de gestion du CIFOD",
+  "client": {
+    "name": "CIFOD",
+    "fullName": "Centre Islamique de Formation et de Documentation",
+    "audience": "Direction et Centre de IAM"
+  },
+  "author": {
+    "name": "Mbaye Diouf",
+    "role": "Élève au Centre de Dakar",
+    "email": "mbayendiayediouf1@gmail.com",
+    "whatsapp": "+221761858766"
+  },
+  "dates": {
+    "prepared": "2026-11-29",
+    "status": "Proposition, à discuter"
+  },
+  "theme": {
+    "brand": "#0f5c3a",
+    "brandDark": "#0a3f28",
+    "tint": "#e4f1ea"
+  },
+  "footer": "Document confidentiel préparé pour le {client} · {date}. Les captures d’écran utilisent uniquement des données fictives.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "Proposition pour le CIFOD",
+      "heading": "Inscriptions, présence et paiements, au même endroit",
+      "lead": "Un outil simple, en français, pour remplacer l’inscription sur place, la feuille de présence papier et le suivi des paiements mensuels à la main. On commence petit : une classe, puis tout le centre.",
+      "note": "Toutes les captures de cette page utilisent des données fictives.",
+      "image": {
+        "src": "assets/apercu.webp",
+        "alt": "Écran Aperçu de l’outil avec des données fictives",
+        "width": 1280,
+        "height": 800
+      },
+      "primaryTarget": "apercu"
+    },
+    {
+      "type": "cards",
+      "id": "constat",
+      "heading": "Ce que j’ai observé en tant qu’élève",
+      "items": [
+        {
+          "title": "Inscription sur place",
+          "text": "Il faut se déplacer au centre pour s’inscrire à une nouvelle session.",
+          "icon": "pin"
+        },
+        {
+          "title": "Présence sur papier",
+          "text": "La présence est relevée sur une feuille, difficile à suivre sur les 12 semaines d’un niveau.",
+          "icon": "clipboard"
+        },
+        {
+          "title": "Paiements non suivis",
+          "text": "Les frais sont mensuels et varient selon le niveau. Les élèves ne sont pas prévenus quand le prochain paiement arrive.",
+          "icon": "wallet"
+        },
+        {
+          "title": "WhatsApp déjà utilisé",
+          "text": "Les enseignants communiquent déjà par groupes WhatsApp : tous les élèves ont un smartphone.",
+          "icon": "chat"
+        }
+      ],
+      "nav": "Constat",
+      "eyebrow": "Le constat"
+    },
+    {
+      "type": "cards",
+      "id": "solution",
+      "heading": "Ce que l’outil apporte",
+      "items": [
+        {
+          "title": "Qui a payé, qui doit payer",
+          "text": "Chaque élève a un statut clair : À jour, À payer ou En retard, avec le nombre de mois dus. Par niveau et par classe.",
+          "icon": "check"
+        },
+        {
+          "title": "Rappels WhatsApp en un clic",
+          "text": "L’outil prépare le message (montant, mois, niveau). Le gestionnaire l’envoie depuis son propre WhatsApp. Aucun envoi automatique.",
+          "icon": "chat"
+        },
+        {
+          "title": "Paiements notés, pas encaissés",
+          "text": "Espèces, Wave ou Orange Money : le gestionnaire note le paiement. L’outil ne prend pas d’argent et ne se connecte à aucun opérateur.",
+          "icon": "wallet"
+        },
+        {
+          "title": "Inscription en ligne",
+          "text": "Un formulaire mobile en 3 étapes. Le centre valide chaque demande avant qu’elle devienne une inscription.",
+          "icon": "form"
+        },
+        {
+          "title": "Présence sur téléphone",
+          "text": "L’enseignant marque Présent, Absent ou Excusé pour chaque élève, avec de grands boutons.",
+          "icon": "phone"
+        },
+        {
+          "title": "Vos données restent exportables",
+          "text": "Export CSV des paiements pour la comptabilité du centre, import de la liste d’élèves existante.",
+          "icon": "download"
+        }
+      ],
+      "nav": "Solution",
+      "eyebrow": "La solution"
+    },
+    {
+      "type": "gallery",
+      "id": "apercu",
+      "heading": "Aperçu de l’outil",
+      "intro": "Prototype cliquable avec des données fictives : noms, numéros et montants sont inventés.",
+      "items": [
+        {
+          "src": "assets/apercu.webp",
+          "alt": "Écran Aperçu : montant encaissé, élèves à jour, élèves en retard, liste des tâches",
+          "caption": "Aperçu : ce qui demande l’attention du gestionnaire.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/paiements.webp",
+          "alt": "Écran Paiements : tableau des élèves avec statut de paiement et bouton de rappel",
+          "caption": "Paiements du mois, avec filtres par niveau et statut.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/fiche-eleve.webp",
+          "alt": "Fiche élève : historique des paiements, présence sur 12 séances, parcours",
+          "caption": "Fiche élève : paiements, présence, parcours, notes.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/inscription-mobile.webp",
+          "alt": "Formulaire d’inscription sur téléphone, étape 1",
+          "caption": "Inscription en ligne sur téléphone.",
+          "frame": "phone",
+          "width": 1170,
+          "height": 1992
+        },
+        {
+          "src": "assets/presence-mobile.webp",
+          "alt": "Écran de présence sur téléphone avec boutons Présent, Absent, Excusé",
+          "caption": "Présence, pensée pour le téléphone.",
+          "frame": "phone",
+          "width": 1170,
+          "height": 1992
+        }
+      ],
+      "nav": "Aperçu",
+      "phonesText": {
+        "title": "Pensé pour le téléphone",
+        "text": "Les élèves s’inscrivent depuis leur téléphone, et l’enseignant fait l’appel en quelques secondes avec de grands boutons."
+      },
+      "eyebrow": "Le prototype"
+    },
+    {
+      "type": "timeline",
+      "id": "etapes",
+      "heading": "Feuille de route",
+      "intro": "Chaque étape est testée avec le centre avant de passer à la suivante.",
+      "items": [
+        {
+          "label": "Étape 0",
+          "title": "Échange avec le centre",
+          "text": "Tarifs par niveau, façon de noter les paiements aujourd’hui, qui décide, outils déjà utilisés.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 1",
+          "title": "Élèves et paiements",
+          "text": "Liste des élèves, paiements, statuts, rappels WhatsApp préparés, import de la liste existante. Pilote sur une classe d’environ 20 élèves.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 2",
+          "title": "Inscription en ligne",
+          "text": "Formulaire public, validation par le centre, paiement déclaré puis confirmé par un gestionnaire.",
+          "when": "Avant la prochaine session, date à confirmer"
+        },
+        {
+          "label": "Étape 3",
+          "title": "Présence et passage de niveau",
+          "text": "Présence par séance, résultat de l’évaluation et préparation du niveau suivant.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 4",
+          "title": "Test de niveau par enregistrement",
+          "text": "L’élève lit une page à voix haute ; un évaluateur du centre écoute et attribue le niveau.",
+          "when": "À définir ensemble"
+        }
+      ],
+      "nav": "Étapes",
+      "eyebrow": "Le déroulé"
+    },
+    {
+      "type": "cards",
+      "id": "evolutions",
+      "eyebrow": "Évolutions possibles",
+      "heading": "Pour aller plus loin",
+      "intro": "Une fois le pilote validé avec le centre, l’outil peut évoluer selon vos besoins.",
+      "items": [
+        {
+          "title": "Comptabilité plus complète",
+          "icon": "chart",
+          "text": "Aujourd’hui, l’outil suit les paiements et les exporte pour votre comptabilité. Il pourra aller vers une gestion comptable plus complète si le centre en a besoin."
+        },
+        {
+          "title": "Messages et paiement en ligne",
+          "icon": "chat",
+          "text": "Les rappels WhatsApp pourront partir automatiquement, et les élèves pourront payer par Wave ou Orange Money directement depuis l’outil."
+        },
+        {
+          "title": "Tous les centres du CIFOD",
+          "icon": "centers",
+          "text": "Une fois le pilote réussi, l’outil pourra être étendu aux autres centres, avec une vue d’ensemble pour la direction."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "limites",
+      "heading": "Ce qui n’est pas promis",
+      "items": [
+        "Pas de correction automatique de la récitation : seuls les évaluateurs du centre jugent la lecture."
+      ],
+      "eyebrow": "Les limites",
+      "half": true
+    },
+    {
+      "type": "facts",
+      "id": "conditions",
+      "heading": "Conditions",
+      "items": [
+        {
+          "label": "Tarifs par niveau",
+          "value": "À définir ensemble"
+        },
+        {
+          "label": "Budget",
+          "value": "À définir ensemble"
+        },
+        {
+          "label": "Hébergement et propriété des données",
+          "value": "À définir ensemble"
+        },
+        {
+          "label": "Protection des données personnelles",
+          "value": "À définir ensemble, selon les règles en vigueur au Sénégal"
+        }
+      ],
+      "nav": "Conditions",
+      "eyebrow": "Les conditions",
+      "half": true
+    },
+    {
+      "type": "steps",
+      "id": "suite",
+      "heading": "Prochaines étapes proposées",
+      "items": [
+        "Une rencontre pour répondre aux questions ouvertes (tarifs, délais de paiement, qui valide).",
+        "Un pilote sur une seule classe pendant un mois.",
+        "Un bilan avec le centre, puis la décision d’étendre ou non."
+      ],
+      "eyebrow": "La suite"
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "heading": "Parlons-en",
+      "text": "Pour toute question sur cette proposition :",
+      "shareSubject": "Proposition CIFOD",
+      "shareBody": "Voici la proposition de plateforme pour le CIFOD :",
+      "nav": "Contact",
+      "eyebrow": "Contact"
+    }
+  ]
+}

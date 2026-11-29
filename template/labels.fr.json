@@ -1,0 +1,22 @@
+{
+  "skip": "Aller au contenu",
+  "navLabel": "Sections",
+  "contactButton": "Me contacter",
+  "heroPrimary": "Voir l’outil",
+  "metaFor": "Pour",
+  "metaBy": "Préparée par",
+  "metaDate": "Date",
+  "metaStatus": "Statut",
+  "timelineWhen": "Calendrier : ",
+  "writeEmail": "Écrire un e-mail",
+  "whatsapp": "WhatsApp",
+  "share": "Partager par e-mail",
+  "offerAddress": "Adresse de cette proposition :",
+  "footer": "Document confidentiel · {date}. Les captures d’écran utilisent uniquement des données fictives.",
+  "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  "gateTitle": "Document protégé",
+  "gateText": "Saisissez le mot de passe qui vous a été communiqué pour consulter la proposition.",
+  "gateLabel": "Mot de passe",
+  "gateButton": "Accéder",
+  "gateError": "Mot de passe incorrect."
+}
