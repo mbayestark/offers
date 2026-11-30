@@ -14,4 +14,4 @@ New client: [NEW-CLIENT.md](NEW-CLIENT.md). Cloudflare: [DEPLOY.md](DEPLOY.md).
 | Client | Hostname | Pages project | Protection |
 |---|---|---|---|
 | cifod | cifod.offers.mbayediouf.com | cifod-offers | password (`OFFER_PASSWORD`) |
-| dpgi | dpgi.offers.mbayediouf.com | dpgi-offers | to decide (blocked until set) |
+| dpgi | dpgi.offers.mbayediouf.com | dpgi-offers | password (`OFFER_PASSWORD`) |
