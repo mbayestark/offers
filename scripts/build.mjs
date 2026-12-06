@@ -84,6 +84,8 @@ ${body}
   cpSync(join(root, 'template', 'fonts'), join(out, 'fonts'), { recursive: true });
 }
 writeFileSync(join(out, 'index.html'), html);
+// Shared author signature (MND), copied from the portfolio's public/brand/ so the page loads nothing from another host.
+cpSync(join(root, 'template', 'brand'), join(out, 'brand'), { recursive: true });
 if (existsSync(join(clientDir, 'assets'))) cpSync(join(clientDir, 'assets'), join(out, 'assets'), { recursive: true, filter: (p) => !p.endsWith('.gitkeep') });
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 // Read by functions/_middleware.js to label the password page. Served only through the gate.

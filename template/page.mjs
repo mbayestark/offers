@@ -176,6 +176,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
   <p>${esc(footer)}</p>
+  <p class="sig"><a class="signature" href="https://mbayediouf.com" rel="author"><img src="brand/mnd-signature-dark.svg" alt="${esc(L.signature)}" width="267" height="20"></a></p>
 </div></footer>
 <!--/email_off-->
 </body>

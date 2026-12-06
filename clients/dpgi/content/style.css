@@ -135,6 +135,10 @@ pre.rep{white-space:pre-wrap;font:inherit;font-size:13.5px;margin:0;background:#
 .card li{margin:4px 0}
 footer{margin-top:48px;background:var(--navy);color:#a9c0d6;padding:26px 0;font-size:13px}
 footer a{color:#cfe6ff}
+footer .sig{margin:14px 0 0}
+.signature{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:#0b0b0c;line-height:0}
+.signature img{display:block;max-width:100%;height:auto}
+.signature:focus-visible{outline:3px solid #c6f432;outline-offset:2px}
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .card h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tbc{font-size:13px;background:#fff8e6;border:1px solid #f0dca4;color:#6b4e00;border-radius:8px;padding:8px 10px;margin-top:12px}

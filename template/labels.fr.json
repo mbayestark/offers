@@ -18,5 +18,6 @@
   "gateText": "Saisissez le mot de passe qui vous a été communiqué pour consulter la proposition.",
   "gateLabel": "Mot de passe",
   "gateButton": "Accéder",
-  "gateError": "Mot de passe incorrect."
+  "gateError": "Mot de passe incorrect.",
+  "signature": "Réalisé par Mbaye Ndiaye Diouf"
 }
