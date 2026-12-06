@@ -1,7 +1,7 @@
 # CLAUDE.md — offers (client proposal pages)
 
 ## What this repo is
-Static proposal ("offer") pages for Mbaye Diouf's prospective clients, one per client, each deployed as its own
+Static proposal ("offer") pages for Mbaye Ndiaye Diouf's prospective clients, one per client, each deployed as its own
 Cloudflare Pages project at `<client>.offers.mbayediouf.com`. It is NOT where client applications live: a real app
 (login, database, real data) gets its own repository and hosting.
 
