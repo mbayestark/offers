@@ -19,5 +19,7 @@
   "gateLabel": "Mot de passe",
   "gateButton": "Accéder",
   "gateError": "Mot de passe incorrect.",
+  "tierRecommended": "Recommandé",
+  "tierPrice": "Prix",
   "signature": "Réalisé par Mbaye Ndiaye Diouf"
 }

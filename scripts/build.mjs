@@ -77,7 +77,9 @@ ${body}
   const css = readFileSync(join(root, 'template', 'style.css'), 'utf8')
     .replace('--brand: #0f5c3a', `--brand: ${c.theme.brand}`)
     .replace('--brand-dark: #0a3f28', `--brand-dark: ${c.theme.brandDark}`)
-    .replace('--tint: #e4f1ea', `--tint: ${c.theme.tint}`);
+    .replace('--tint: #e4f1ea', `--tint: ${c.theme.tint}`)
+    .replace('--accent: #e0a23a', `--accent: ${c.theme.accent || '#e0a23a'}`)
+    .replace('--alt: #f4f6f2', `--alt: ${c.theme.alt || '#f4f6f2'}`);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   html = renderPage(c, L).html(css);

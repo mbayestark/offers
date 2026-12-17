@@ -1,0 +1,197 @@
+{
+  "slug": "soleya",
+  "lang": "fr",
+  "hostname": "soleya.offers.mbayediouf.com",
+  "title": "Proposition · Site web de Soleya Properties",
+  "client": {
+    "name": "Soleya Properties",
+    "fullName": "Soleya Properties",
+    "audience": "Direction",
+    "logo": { "src": "assets/logo.webp", "width": 378, "height": 76 }
+  },
+  "author": {
+    "name": "Mbaye Ndiaye Diouf",
+    "role": "Génie informatique, DAUST",
+    "email": "mbayendiayediouf1@gmail.com",
+    "whatsapp": "+221761858766"
+  },
+  "dates": {
+    "prepared": "2026-12-17",
+    "status": "Proposition, à discuter"
+  },
+  "theme": {
+    "brand": "#13213c",
+    "brandDark": "#0b1426",
+    "tint": "#fbf1dc",
+    "accent": "#e0a527",
+    "alt": "#f7f6f2"
+  },
+  "footer": "Document confidentiel préparé pour {client} · {date}.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "Proposition pour Soleya Properties",
+      "heading": "Un site pour présenter vos biens et recevoir des demandes",
+      "lead": "Gestion de patrimoine, investissement, développement : un site qui montre vos biens et vos services, inspire confiance, et permet de vous contacter en un geste depuis un téléphone. Je vous propose trois niveaux, pour choisir selon vos besoins et votre budget plutôt que fonctionnalité par fonctionnalité.",
+      "primaryTarget": "niveaux",
+      "primaryLabel": "Voir les trois niveaux"
+    },
+    {
+      "type": "cards",
+      "id": "objectifs",
+      "nav": "Objectifs",
+      "eyebrow": "Ce que le site apporte",
+      "heading": "Quatre choses qu’un site peut faire pour Soleya",
+      "items": [
+        { "icon": "home", "title": "Présenter vos biens", "text": "Chaque bien avec ses photos, son prix, son quartier et ses caractéristiques, lisible sur téléphone comme sur ordinateur." },
+        { "icon": "chat", "title": "Être contacté facilement", "text": "Un bouton WhatsApp sur chaque bien, qui ouvre la conversation avec le nom du bien déjà écrit, et un formulaire de contact." },
+        { "icon": "shield", "title": "Inspirer confiance", "text": "Vos trois métiers, votre adresse à Dakar et vos mentions légales, présentés clairement à vos clients et partenaires." },
+        { "icon": "search", "title": "Être trouvé", "text": "Un site bien référencé sur Google et une fiche Google Business, pour apparaître quand on cherche un bien ou une agence." }
+      ]
+    },
+    {
+      "type": "tiers",
+      "id": "niveaux",
+      "nav": "Niveaux",
+      "eyebrow": "Les trois niveaux",
+      "heading": "Choisissez un niveau, pas une liste de fonctionnalités",
+      "intro": "Chaque niveau comprend tout ce que contient le précédent. Vous pouvez commencer par l’un et passer au suivant plus tard sans tout refaire.",
+      "items": [
+        {
+          "name": "Vitrine",
+          "tagline": "Être vu et être contacté.",
+          "price": "À définir ensemble",
+          "items": [
+            "Site adapté au téléphone, à la tablette et à l’ordinateur",
+            "Adresse sécurisée (HTTPS) et hébergement",
+            "10 à 20 biens, mis à jour par moi",
+            "Bouton WhatsApp et formulaire de contact",
+            "Fiche Google Business et référencement de base",
+            "Liens vers vos réseaux sociaux"
+          ]
+        },
+        {
+          "name": "Agence",
+          "tagline": "Gérer vos biens vous-même.",
+          "recommended": true,
+          "price": "À définir ensemble",
+          "items": [
+            "Tout le niveau Vitrine",
+            "Espace d’administration : vous ajoutez, modifiez et retirez vos biens",
+            "Nombre de biens illimité",
+            "Recherche avec filtres : prix, quartier, type, nombre de chambres",
+            "Carte interactive des biens",
+            "Notification à chaque demande reçue",
+            "Bouton « Partager » sur chaque bien"
+          ]
+        },
+        {
+          "name": "Plateforme",
+          "tagline": "Accompagner la croissance.",
+          "price": "À définir ensemble",
+          "items": [
+            "Tout le niveau Agence",
+            "Suivi des clients et des demandes (CRM)",
+            "Comptes pour plusieurs agents",
+            "Visites virtuelles",
+            "Paiement d’acompte en ligne",
+            "Publication automatique sur vos réseaux sociaux",
+            "Statistiques et référencement suivi dans le temps"
+          ]
+        }
+      ],
+      "note": "L’hébergement, le nom de domaine et la maintenance sont des coûts récurrents, présentés à part du prix de création."
+    },
+    {
+      "type": "cards",
+      "id": "options",
+      "nav": "Options",
+      "eyebrow": "Les options",
+      "heading": "À ajouter à n’importe quel niveau",
+      "intro": "Ces options restent séparées : vous les ajoutez ou les retirez sans changer de niveau.",
+      "items": [
+        { "icon": "globe", "title": "Version anglaise", "text": "Pour la diaspora et les investisseurs étrangers : le site et les fiches des biens en français et en anglais." },
+        { "icon": "camera", "title": "Visite virtuelle", "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer." },
+        { "icon": "wallet", "title": "Paiement en ligne", "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur." }
+      ]
+    },
+    {
+      "type": "cards",
+      "id": "questions",
+      "nav": "Questions",
+      "eyebrow": "Pour bien chiffrer",
+      "heading": "Quatre questions pour vous proposer le bon niveau",
+      "intro": "Vos réponses décident du niveau conseillé et du devis. Un échange de 30 minutes suffit.",
+      "items": [
+        { "icon": "home", "title": "Vos biens", "text": "Combien de biens, à quelle fréquence ils changent, et qui les met à jour : vous ou moi ? C’est ce qui décide de l’espace d’administration." },
+        { "icon": "chat", "title": "Vos contacts", "text": "Comment vos clients vous contactent-ils aujourd’hui : WhatsApp, téléphone, passage à l’agence ? Le site suivra cette habitude." },
+        { "icon": "wallet", "title": "Le paiement", "text": "Souhaitez-vous recevoir des acomptes ou des frais en ligne, ou le site sert-il uniquement à présenter et à être contacté ?" },
+        { "icon": "calendar", "title": "Budget et date", "text": "Quelle fourchette de budget, et y a-t-il une date ou un événement pour la mise en ligne ?" }
+      ]
+    },
+    {
+      "type": "timeline",
+      "id": "deroule",
+      "nav": "Déroulé",
+      "eyebrow": "Le déroulé",
+      "heading": "De l’échange à la mise en ligne",
+      "intro": "Vous validez chaque étape avant de passer à la suivante.",
+      "items": [
+        { "label": "Étape 1", "title": "Échange", "text": "Les quatre questions, vos langues (français, anglais), votre nom de domaine et l’existant : site, liste de biens.", "when": "À définir ensemble" },
+        { "label": "Étape 2", "title": "Maquette", "text": "Les pages principales aux couleurs de Soleya, à valider avant toute construction.", "when": "À définir ensemble" },
+        { "label": "Étape 3", "title": "Construction", "text": "Le site selon le niveau choisi, avec vos photos et vos textes, puis une revue avec vous.", "when": "À définir ensemble" },
+        { "label": "Étape 4", "title": "Mise en ligne", "text": "Nom de domaine, adresse sécurisée, fiche Google Business, et une prise en main si vous gérez les biens vous-même.", "when": "À définir ensemble" }
+      ],
+      "startAt": 1
+    },
+    {
+      "type": "list",
+      "id": "limites",
+      "eyebrow": "Les limites",
+      "heading": "Ce qui n’est pas promis",
+      "half": true,
+      "items": [
+        "Pas de première place garantie sur Google : le référencement améliore la visibilité, il ne la garantit pas.",
+        "Le site ne vend pas les biens à votre place : il présente, et il vous amène des demandes.",
+        "Aucun paiement en ligne dans les niveaux Vitrine et Agence : il est proposé en option ou dans le niveau Plateforme."
+      ]
+    },
+    {
+      "type": "facts",
+      "id": "conditions",
+      "nav": "Conditions",
+      "eyebrow": "Les conditions",
+      "heading": "Conditions",
+      "half": true,
+      "items": [
+        { "label": "Prix de création, selon le niveau", "value": "À définir ensemble" },
+        { "label": "Hébergement et nom de domaine (chaque année)", "value": "À définir ensemble" },
+        { "label": "Maintenance après la mise en ligne", "value": "À définir ensemble" },
+        { "label": "Nombre de séries de modifications incluses", "value": "À définir ensemble" },
+        { "label": "Échéancier de paiement", "value": "À définir ensemble" },
+        { "label": "Photos et textes des biens", "value": "À définir ensemble" }
+      ]
+    },
+    {
+      "type": "steps",
+      "id": "suite",
+      "eyebrow": "La suite",
+      "heading": "Prochaines étapes proposées",
+      "items": [
+        "Un échange de 30 minutes pour répondre aux quatre questions.",
+        "Je vous envoie le niveau conseillé et un devis détaillé.",
+        "Après votre accord, nous fixons le calendrier et je commence par la maquette."
+      ]
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "nav": "Contact",
+      "eyebrow": "Contact",
+      "heading": "Parlons-en",
+      "text": "Pour toute question sur cette proposition :",
+      "shareSubject": "Proposition de site web pour Soleya Properties",
+      "shareBody": "Voici la proposition de site web pour Soleya Properties :"
+    }
+  ]
+}

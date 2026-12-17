@@ -21,6 +21,12 @@ export const ICONS = {
   truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
   document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
   shield: '<path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  home: '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  camera: '<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
 };
 
 export function renderPage(c, L) {
@@ -101,6 +107,19 @@ export function renderPage(c, L) {
         <div class="step"><p class="step-label">${esc(i.label)}</p><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>
         ${i.when ? `<p class="when"><span class="sr-only">${esc(L.timelineWhen)}</span>${esc(i.when)}</p>` : ''}</div></li>`).join('')}
     </ol>`,
+    // Levels to choose from (e.g. Vitrine / Agence / Plateforme). One can be marked "recommended".
+    tiers: (s) => `
+    ${head(s)}
+    <div class="tiers" style="--n:${s.items.length}">${s.items.map((t, n) => `
+      <article class="tier${t.recommended ? ' rec' : ''}" aria-labelledby="${esc(s.id)}-t${n}">
+        ${t.recommended ? `<p class="badge">${esc(L.tierRecommended)}</p>` : ''}
+        <h3 id="${esc(s.id)}-t${n}">${esc(t.name)}</h3>
+        <p class="tagline">${esc(t.tagline)}</p>
+        <p class="price"><span>${esc(L.tierPrice)}</span>${esc(t.price)}</p>
+        <ul class="ticks">${t.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+      </article>`).join('')}
+    </div>
+    ${s.note ? `<p class="tiers-note">${esc(s.note)}</p>` : ''}`,
     list: (s) => `
     ${head(s)}
     <ul class="crosses">${s.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`,
@@ -167,7 +186,7 @@ export function renderPage(c, L) {
 <!--email_off-->
 <a class="skip" href="#main">${esc(L.skip)}</a>
 <header class="top"><div class="wrap top-inner">
-  <a class="wordmark" href="#top-h">${esc(c.client.name)}</a>
+  <a class="wordmark${c.client.logo ? ' has-logo' : ''}" href="#top-h">${c.client.logo ? `<img src="${esc(c.client.logo.src)}" alt="${esc(c.client.name)}" width="${c.client.logo.width}" height="${c.client.logo.height}">` : esc(c.client.name)}</a>
   <nav aria-label="${esc(L.navLabel)}">${nav}</nav>
   <a class="btn small-btn" href="#contact">${esc(L.contactButton)}</a>
 </div></header>

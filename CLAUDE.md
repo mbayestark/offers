@@ -30,8 +30,10 @@ Cloudflare Pages project at `<client>.offers.mbayediouf.com`. It is NOT where cl
   The JS is served as `app.js` with CSP `script-src 'self'`; mock-ups must run entirely in the browser with fictional data.
 
 ## Layout
-- `template/page.mjs` section renderers: `hero`, `cards`, `gallery`, `timeline`, `list`, `facts`, `steps`, `contact`.
-  Card icons: see `ICONS` in the same file.
+- `template/page.mjs` section renderers: `hero`, `cards`, `gallery`, `tiers` (levels to choose from, one can be
+  `recommended`), `timeline`, `list`, `facts`, `steps`, `contact`. Card icons: see `ICONS` in the same file.
+  Optional per client: `client.logo` (image in the top bar), `theme.accent` (small marks, never text on white),
+  `theme.alt` (light band background).
 - `template/style.css` shared styles; colors come from the client's `theme`.
 - `template/starter/` what `npm run new-client -- <name>` copies.
 - `clients/<name>/config.json` + `clients/<name>/assets/`.
