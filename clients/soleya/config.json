@@ -188,6 +188,49 @@
     },
     {
       "type": "cards",
+      "id": "pourquoi",
+      "nav": "Pourquoi moi",
+      "eyebrow": "Pourquoi me confier le projet",
+      "heading": "Un développeur qui a déjà mis des sites en ligne",
+      "items": [
+        {
+          "icon": "globe",
+          "title": "Des sites déjà en ligne",
+          "text": "Une boutique en ligne (DaShop), un formulaire d’étude avec son espace d’administration et mon site, mbayediouf.com. Tous en service, sur leur propre nom de domaine."
+        },
+        {
+          "icon": "building",
+          "title": "Une vraie plateforme métier",
+          "text": "Développeur unique de la refonte de l’application de gestion de l’assurance maladie des employés de Senelec (FAGARU-IPM) : 11 états de facture et des droits d’accès pour 8 profils d’utilisateurs."
+        },
+        {
+          "icon": "shield",
+          "title": "La sécurité dès le départ",
+          "text": "Adresse en HTTPS, espace d’administration protégé par mot de passe, chaque compte limité à ce qu’il doit voir, aucune clé secrète dans le code, et les coordonnées de vos clients jamais visibles du public."
+        },
+        {
+          "icon": "chat",
+          "title": "Quelqu’un qui répond",
+          "text": "Vous savez qui a construit votre site et comment il fonctionne. En cas de problème, vous m’écrivez sur WhatsApp et je corrige, sans tout reprendre à zéro."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": "ia",
+      "eyebrow": "Et l’intelligence artificielle ?",
+      "heading": "Les risques d’un site fait par IA sans le comprendre",
+      "intro": "On peut aujourd’hui faire générer un site par une IA en quelques heures. Il a l’air de fonctionner, mais personne ne sait vraiment ce qu’il contient. J’utilise aussi ces outils pour aller plus vite ; la différence, c’est que je comprends, vérifie et teste chaque partie avant la mise en ligne.",
+      "items": [
+        "Des clés secrètes laissées dans le code : n’importe qui peut les récupérer et accéder à vos données ou à vos comptes payants.",
+        "Un espace d’administration ou une base de données ouverts à tous : vos annonces peuvent être modifiées, ou les numéros de vos clients copiés.",
+        "Des formulaires sans protection, utilisés pour envoyer des milliers de faux messages.",
+        "Des erreurs que personne ne sait corriger : à chaque modification demandée à l’IA, autre chose peut casser.",
+        "Personne à appeler quand le site ne répond plus."
+      ]
+    },
+    {
+      "type": "cards",
       "id": "options",
       "nav": "Options",
       "eyebrow": "Les options",
