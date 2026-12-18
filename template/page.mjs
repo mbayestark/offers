@@ -71,6 +71,7 @@ export function renderPage(c, L, opts = {}) {
           <p class="lead">${esc(s.lead)}</p>
           <div class="hero-actions">
             ${s.primaryTarget ? `<a class="btn primary" href="#${esc(s.primaryTarget)}">${esc(s.primaryLabel || L.heroPrimary)}</a>` : ''}
+            ${s.whatsappCta && c.author.whatsapp ? `<a class="btn ghost" href="https://wa.me/${esc(c.author.whatsapp.replace(/\D/g, ''))}?text=${encodeURIComponent(s.whatsappCta.text)}" target="_blank" rel="noopener">${esc(s.whatsappCta.label)}</a>` : ''}
             ${authorBar ? '' : `<a class="btn ghost" href="#contact">${esc(L.contactButton)}</a>`}
           </div>
         </div>
@@ -89,7 +90,7 @@ export function renderPage(c, L, opts = {}) {
     cards: (s) => `
     ${head(s)}
     <div class="cards ${s.items.length === 4 ? 'four' : ''}">${s.items.map((i) => `
-      <article class="card">${icon(i.icon)}<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></article>`).join('')}
+      <article class="card">${icon(i.icon)}<h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>${i.links?.length ? `<p class="card-links">${i.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join('')}</p>` : ''}</article>`).join('')}
     </div>`,
     gallery: (s) => {
       // The hero already shows its image, so it is not repeated. An odd count puts the first one full width.

@@ -19,7 +19,7 @@
   },
   "author": {
     "name": "Mbaye Ndiaye Diouf",
-    "role": "Génie informatique, DAUST",
+    "role": "Développeur web et logiciel",
     "email": "mbayendiayediouf1@gmail.com",
     "whatsapp": "+221761858766"
   },
@@ -83,66 +83,73 @@
     {
       "type": "hero",
       "eyebrow": "Proposition pour Soleya Properties",
-      "heading": "Un site pour présenter vos biens et recevoir des demandes",
-      "lead": "Gestion de patrimoine, investissement, développement : un site qui montre vos biens et vos services, inspire confiance, et permet de vous contacter en un geste depuis un téléphone. Je vous propose trois niveaux, pour choisir selon vos besoins et votre budget plutôt que fonctionnalité par fonctionnalité.",
+      "heading": "Un site qui vous amène des clients, des biens à gérer et des investisseurs",
+      "lead": "Des locataires et des acheteurs qui vous trouvent sur Google et sur WhatsApp, des propriétaires qui vous confient leur bien, des investisseurs qui vérifient votre sérieux avant d’envoyer de l’argent. Je vous propose trois niveaux, à choisir selon vos besoins et votre budget.",
       "primaryTarget": "niveaux",
       "primaryLabel": "Voir les trois niveaux",
-      "id": "hero"
+      "id": "hero",
+      "whatsappCta": {
+        "label": "Réserver l’échange de 30 min",
+        "text": "Bonjour Mbaye, j’ai lu votre proposition pour Soleya Properties. Je souhaite réserver l’échange de 30 minutes."
+      }
     },
     {
       "type": "cards",
       "id": "objectifs",
       "nav": "Objectifs",
-      "eyebrow": "Ce que le site apporte",
-      "heading": "Quatre choses qu’un site peut faire pour Soleya",
+      "eyebrow": "Ce que le site vous rapporte",
+      "heading": "Quatre façons dont le site fait venir des demandes",
       "items": [
         {
-          "icon": "home",
-          "title": "Présenter vos biens",
-          "text": "Chaque bien avec ses photos, son prix, son quartier et ses caractéristiques, lisible sur téléphone comme sur ordinateur."
+          "icon": "search",
+          "title": "Être trouvé sur Google",
+          "text": "Votre fiche Google Business et des pages bien référencées vous font apparaître quand on cherche une agence ou un bien à Dakar, sur Google et sur Maps."
         },
         {
           "icon": "chat",
-          "title": "Être contacté facilement",
-          "text": "Un bouton WhatsApp sur chaque bien, qui ouvre la conversation avec le nom du bien déjà écrit, et un formulaire de contact."
+          "title": "Circuler sur WhatsApp",
+          "text": "Chaque bien a sa propre page, avec photo et prix dans l’aperçu du lien. Vos agents et vos clients la transfèrent, et la demande vous revient en un geste."
         },
         {
-          "icon": "shield",
-          "title": "Inspirer confiance",
-          "text": "Vos trois métiers, votre adresse à Dakar et vos mentions légales, présentés clairement à vos clients et partenaires."
+          "icon": "globe",
+          "title": "Rassurer la diaspora et les investisseurs",
+          "text": "Avant d’envoyer de l’argent depuis l’étranger, on vérifie l’agence en ligne. Vos métiers, votre adresse et vos mentions légales répondent à cette vérification."
         },
         {
-          "icon": "search",
-          "title": "Être trouvé",
-          "text": "Un site bien référencé sur Google et une fiche Google Business, pour apparaître quand on cherche un bien ou une agence."
+          "icon": "home",
+          "title": "Recevoir des biens à gérer",
+          "text": "Un formulaire « Confier mon bien » pour les propriétaires : de nouveaux mandats de gestion, donc des revenus chaque mois."
         }
-      ]
+      ],
+      "intro": "Avec des loyers de 500 000 FCFA et plus, une seule location ou un seul mandat de gestion obtenu grâce au site rembourse la Vitrine."
     },
     {
       "type": "tiers",
       "id": "niveaux",
       "nav": "Niveaux",
       "eyebrow": "Les trois niveaux",
-      "heading": "Choisissez un niveau, pas une liste de fonctionnalités",
+      "heading": "Trois niveaux, selon le rythme de votre activité",
       "intro": "Chaque niveau comprend tout ce que contient le précédent. Vous pouvez commencer par l’un et passer au suivant plus tard sans tout refaire.",
       "items": [
         {
           "name": "Vitrine",
-          "tagline": "Être vu et être contacté.",
+          "tagline": "Être trouvé et recevoir des demandes.",
           "price": "150 000 FCFA",
           "items": [
             "Site adapté au téléphone, à la tablette et à l’ordinateur",
             "Adresse sécurisée (HTTPS) et hébergement",
             "10 à 20 biens, mis à jour par moi",
-            "Bouton WhatsApp et formulaire de contact",
+            "Bouton WhatsApp sur chaque bien et formulaire de contact",
+            "Formulaire « Confier mon bien » pour les propriétaires",
             "Fiche Google Business et référencement de base",
-            "Liens vers vos réseaux sociaux"
+            "Liens vers vos réseaux sociaux",
+            "En ligne en 1 semaine"
           ],
           "recurring": "puis 15 000 FCFA par mois de maintenance"
         },
         {
           "name": "Agence",
-          "tagline": "Gérer vos biens vous-même.",
+          "tagline": "Publier vite et répondre plus vite.",
           "recommended": true,
           "price": "400 000 FCFA",
           "items": [
@@ -152,14 +159,15 @@
             "Recherche avec filtres : prix, quartier, type, nombre de chambres",
             "Carte interactive des biens",
             "Notification à chaque demande reçue",
-            "Bouton « Partager » sur chaque bien"
+            "Bouton « Partager » sur chaque bien",
+            "En ligne en 3 semaines"
           ],
           "recurring": "puis 25 000 FCFA par mois de maintenance"
         },
         {
           "name": "Plateforme",
-          "tagline": "Accompagner la croissance.",
-          "price": "800 000 FCFA",
+          "tagline": "Ne perdre aucune demande.",
+          "price": "À partir de 800 000 FCFA",
           "items": [
             "Tout le niveau Agence",
             "Suivi des clients et des demandes (CRM)",
@@ -167,12 +175,43 @@
             "Visites virtuelles",
             "Paiement d’acompte en ligne",
             "Publication automatique sur vos réseaux sociaux",
-            "Statistiques et référencement suivi dans le temps"
+            "Statistiques et référencement suivi dans le temps",
+            "En ligne en 6 à 8 semaines"
           ],
           "recurring": "puis 50 000 FCFA par mois de maintenance"
         }
       ],
-      "note": "La maintenance comprend l’hébergement, le renouvellement du nom de domaine, les mises à jour et le support. Engagement minimum de 6 mois. Si Soleya possède déjà soleya.sn, le nom de domaine reste à son nom."
+      "note": "La maintenance comprend l’hébergement, le renouvellement du nom de domaine, les mises à jour, le support et un bilan chaque mois : visites, clics WhatsApp et demandes reçues. Engagement minimum de 6 mois. Délais comptés à partir de la réception de vos photos et textes. Le prix de la Plateforme dépend du nombre de visites virtuelles et des opérateurs de paiement retenus."
+    },
+    {
+      "type": "cards",
+      "id": "options",
+      "nav": "Options",
+      "eyebrow": "Les options",
+      "heading": "À ajouter à n’importe quel niveau",
+      "intro": "Ces options restent séparées : vous les ajoutez ou les retirez sans changer de niveau.",
+      "items": [
+        {
+          "icon": "globe",
+          "title": "Version anglaise",
+          "text": "Pour la diaspora et les investisseurs étrangers : le site et les fiches des biens en français et en anglais. Prix : + 30 % du prix du niveau choisi."
+        },
+        {
+          "icon": "camera",
+          "title": "Visite virtuelle",
+          "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer. Incluse dans la Plateforme. Prix pour les autres niveaux : sur devis."
+        },
+        {
+          "icon": "building",
+          "title": "Page immersive d’un programme",
+          "text": "Pour un programme neuf : au défilement, on passe de l’immeuble à l’intérieur d’un appartement, à partir des images 3D de l’architecte. Allégée sur téléphone. Prix : sur devis."
+        },
+        {
+          "icon": "wallet",
+          "title": "Paiement en ligne",
+          "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur. Inclus dans la Plateforme. Prix pour les autres niveaux : sur devis."
+        }
+      ]
     },
     {
       "type": "gallery",
@@ -233,7 +272,8 @@
       "phonesText": {
         "title": "Pensé d’abord pour le téléphone",
         "text": "La plupart de vos visiteurs arriveront depuis un téléphone, souvent par un lien partagé sur WhatsApp. Chaque fiche se lit et se partage facilement, et le bouton pour vous écrire reste toujours visible."
-      }
+      },
+      "eyebrow": "Exemples d’écrans"
     },
     {
       "type": "cards",
@@ -245,7 +285,21 @@
         {
           "icon": "globe",
           "title": "Des sites déjà en ligne",
-          "text": "Une boutique en ligne (DaShop), un formulaire d’étude avec son espace d’administration et mon site, mbayediouf.com. Tous en service, sur leur propre nom de domaine."
+          "text": "Une boutique en ligne, un formulaire d’étude avec son espace d’administration, et mon site. Tous en service, sur leur propre nom de domaine : vous pouvez les ouvrir.",
+          "links": [
+            {
+              "href": "https://shop.daustgov.com/",
+              "label": "DaShop"
+            },
+            {
+              "href": "https://formulaire.mbayediouf.com/",
+              "label": "Formulaire"
+            },
+            {
+              "href": "https://mbayediouf.com/",
+              "label": "mbayediouf.com"
+            }
+          ]
         },
         {
           "icon": "building",
@@ -269,43 +323,11 @@
       "id": "ia",
       "eyebrow": "Et l’intelligence artificielle ?",
       "heading": "Les risques d’un site fait par IA sans le comprendre",
-      "intro": "On peut aujourd’hui faire générer un site par une IA en quelques heures. Il a l’air de fonctionner, mais personne ne sait vraiment ce qu’il contient. J’utilise aussi ces outils pour aller plus vite ; la différence, c’est que je comprends, vérifie et teste chaque partie avant la mise en ligne.",
+      "intro": "Un site généré par IA en quelques heures peut avoir l’air de fonctionner sans que personne sache ce qu’il contient. J’utilise aussi ces outils, mais je comprends, vérifie et teste chaque partie avant la mise en ligne.",
       "items": [
-        "Des clés secrètes laissées dans le code : n’importe qui peut les récupérer et accéder à vos données ou à vos comptes payants.",
-        "Un espace d’administration ou une base de données ouverts à tous : vos annonces peuvent être modifiées, ou les numéros de vos clients copiés.",
-        "Des formulaires sans protection, utilisés pour envoyer des milliers de faux messages.",
-        "Des erreurs que personne ne sait corriger : à chaque modification demandée à l’IA, autre chose peut casser.",
+        "Des clés secrètes ou un espace d’administration laissés accessibles : vos annonces modifiées, les numéros de vos clients copiés.",
+        "Des erreurs que personne ne sait corriger : à chaque modification, autre chose peut casser.",
         "Personne à appeler quand le site ne répond plus."
-      ]
-    },
-    {
-      "type": "cards",
-      "id": "options",
-      "nav": "Options",
-      "eyebrow": "Les options",
-      "heading": "À ajouter à n’importe quel niveau",
-      "intro": "Ces options restent séparées : vous les ajoutez ou les retirez sans changer de niveau.",
-      "items": [
-        {
-          "icon": "globe",
-          "title": "Version anglaise",
-          "text": "Pour la diaspora et les investisseurs étrangers : le site et les fiches des biens en français et en anglais. Prix : + 30 % du prix du niveau choisi."
-        },
-        {
-          "icon": "camera",
-          "title": "Visite virtuelle",
-          "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer. Prix : sur devis."
-        },
-        {
-          "icon": "building",
-          "title": "Page immersive d’un programme",
-          "text": "Pour un programme neuf : au défilement, on passe de l’immeuble à l’intérieur d’un appartement, à partir des images 3D de l’architecte. Allégée sur téléphone. Prix : sur devis."
-        },
-        {
-          "icon": "wallet",
-          "title": "Paiement en ligne",
-          "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur. Prix : sur devis."
-        }
       ]
     },
     {
@@ -395,19 +417,23 @@
       "items": [
         {
           "label": "Prix de création",
-          "value": "Vitrine 150 000 FCFA · Agence 400 000 FCFA · Plateforme 800 000 FCFA"
+          "value": "Vitrine 150 000 FCFA · Agence 400 000 FCFA · Plateforme à partir de 800 000 FCFA"
+        },
+        {
+          "label": "Délais",
+          "value": "Vitrine : 1 semaine · Agence : 3 semaines · Plateforme : 6 à 8 semaines, à partir de la réception des photos et textes"
         },
         {
           "label": "Maintenance (hébergement et nom de domaine inclus)",
-          "value": "15 000 FCFA, 25 000 FCFA ou 50 000 FCFA par mois selon le niveau, 6 mois minimum"
+          "value": "15 000 FCFA, 25 000 FCFA ou 50 000 FCFA par mois selon le niveau, 6 mois minimum, bilan mensuel inclus"
         },
         {
           "label": "Options",
-          "value": "Version anglaise : + 30 % · Visite virtuelle, page immersive et paiement en ligne : sur devis"
+          "value": "Version anglaise : + 30 % · Visite virtuelle et paiement en ligne : inclus dans la Plateforme, sur devis pour les autres niveaux · Page immersive : sur devis"
         },
         {
           "label": "Échéancier de paiement",
-          "value": "50 % à la signature, 50 % à la mise en ligne"
+          "value": "50 % à la signature, 50 % après votre validation du site en ligne"
         },
         {
           "label": "Séries de modifications incluses",
@@ -416,6 +442,10 @@
         {
           "label": "Photos et textes des biens",
           "value": "À définir ensemble"
+        },
+        {
+          "label": "Propriété",
+          "value": "Le site, son contenu et le nom de domaine appartiennent à Soleya. Si vous changez de prestataire, je vous remets tout."
         }
       ]
     },

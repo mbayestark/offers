@@ -327,3 +327,7 @@ section[id] { scroll-margin-top: 72px; }
   .doc .section-head { break-after: avoid; }
   .doc .toc a { color: var(--text); }
 }
+
+/* Optional links under a card's text (cards[].links = [{ href, label }]). */
+.card-links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
+.card-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--brand); }
