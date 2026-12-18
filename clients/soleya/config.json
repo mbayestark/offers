@@ -144,6 +144,11 @@
           "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer. Prix : sur devis."
         },
         {
+          "icon": "building",
+          "title": "Page immersive d’un programme",
+          "text": "Pour un programme neuf : au défilement, on passe de l’immeuble à l’intérieur d’un appartement, à partir des images 3D de l’architecte. Allégée sur téléphone. Prix : sur devis."
+        },
+        {
           "icon": "wallet",
           "title": "Paiement en ligne",
           "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur. Prix : sur devis."
@@ -245,7 +250,7 @@
         },
         {
           "label": "Options",
-          "value": "Version anglaise : + 30 % · Visite virtuelle et paiement en ligne : sur devis"
+          "value": "Version anglaise : + 30 % · Visite virtuelle, page immersive et paiement en ligne : sur devis"
         },
         {
           "label": "Échéancier de paiement",
