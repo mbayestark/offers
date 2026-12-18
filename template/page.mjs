@@ -208,11 +208,17 @@ ${next ? `<p class="wrap tab-next"><a class="btn primary" href="#t-${esc(next.id
 body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c.tabs.map(on).join(', ')} { color: var(--brand); background: var(--tint); font-weight: 700; }
 }
 @media print { .tab-panel { display: block !important; } .tabbar, .tab-next { display: none; } }`;
+  } else if (opts.full) {
+    // Document view: a table of contents after the title block, numbered like the section heads.
+    const numbered = c.sections.filter((s) => s.type !== 'hero' && s.type !== 'contact');
+    const toc = `<nav class="toc" aria-labelledby="toc-h"><div class="wrap"><h2 id="toc-h">${esc(L.toc)}</h2><ol>${numbered.map((s) => `<li><a href="#${esc(s.id)}">${esc(s.heading)}</a></li>`).join('')}</ol></div></nav>`;
+    const hero = c.sections.findIndex((s) => s.type === 'hero');
+    body = renderSections(c.sections.slice(0, hero + 1)) + '\n' + toc + '\n' + renderSections(c.sections.slice(hero + 1));
   } else {
     body = renderSections(c.sections);
   }
 
-  const nav = tabbed ? '' : c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
+  const nav = (tabbed || opts.full) ? '' : c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
   const footer = (c.footer || L.footer).replace('{date}', longDate(c.dates.prepared)).replace('{client}', c.client.name);
 
   return { offerUrl, html: (css) => `<!doctype html>
@@ -229,7 +235,7 @@ body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c
 <link rel="preload" href="fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}${tabCss}</style>
 </head>
-<body>
+<body${opts.full ? ' class="doc"' : ''}>
 <!--email_off-->
 <a class="skip" href="#main">${esc(L.skip)}</a>
 <header class="top"><div class="wrap top-inner">
@@ -243,7 +249,7 @@ body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c
       : `<a class="btn small-btn" href="complete"><span class="long">${esc(L.fullProposal)}</span><span class="short">${esc(L.fullProposalShort)}</span></a>`)
     : `<a class="btn small-btn" href="#contact">${esc(L.contactButton)}</a>`}
 </div>${tabBar}</header>
-<main id="main">
+<main id="main"${opts.full ? ' class="paper"' : ''}>
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
