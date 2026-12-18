@@ -285,11 +285,15 @@
         {
           "icon": "globe",
           "title": "Des sites déjà en ligne",
-          "text": "Une boutique en ligne, un formulaire d’étude avec son espace d’administration, et mon site. Tous en service, sur leur propre nom de domaine : vous pouvez les ouvrir.",
+          "text": "Des sites et des applications en service, chacun sur son propre nom de domaine, dont un formulaire d’étude avec son espace d’administration. Vous pouvez les ouvrir.",
           "links": [
             {
               "href": "https://shop.daustgov.com/",
               "label": "DaShop"
+            },
+            {
+              "href": "https://dabus.daustgov.com/",
+              "label": "DaBus"
             },
             {
               "href": "https://formulaire.mbayediouf.com/",
