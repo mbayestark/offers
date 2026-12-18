@@ -21,5 +21,7 @@
   "gateError": "Mot de passe incorrect.",
   "tierRecommended": "Recommandé",
   "tierPrice": "Prix",
-  "signature": "Réalisé par Mbaye Ndiaye Diouf"
+  "signature": "Réalisé par Mbaye Ndiaye Diouf",
+  "tabsLabel": "Parties de la proposition",
+  "tabNext": "Suivant :"
 }

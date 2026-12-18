@@ -34,6 +34,8 @@ Cloudflare Pages project at `<client>.offers.mbayediouf.com`. It is NOT where cl
   `recommended`), `timeline`, `list`, `facts`, `steps`, `contact`. Card icons: see `ICONS` in the same file.
   Optional per client: `client.logo` (image in the top bar), `theme.accent` (small marks, never text on white),
   `theme.alt` (light band background).
+  Optional `tabs` (`[{ id, label, sections: [ids] }]`): splits a long page into tabs shown as a second header row.
+  CSS only (`:target` + `:has()`, no JavaScript); sections in no tab (e.g. `contact`) always show. Example: `soleya`.
 - `template/style.css` shared styles; colors come from the client's `theme`.
 - `template/starter/` what `npm run new-client -- <name>` copies.
 - `clients/<name>/config.json` + `clients/<name>/assets/`.

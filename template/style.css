@@ -223,3 +223,13 @@ section[id] { scroll-margin-top: 72px; }
 @media print { .top, .skip { display: none; } .band { padding: 32px 0; } .tilt { transform: none; } }
 .hero-grid.no-visual { grid-template-columns: minmax(0, 1fr); }
 .hero-grid.no-visual .hero-text { max-width: 860px; }
+
+/* Tabs (optional, c.tabs): a second row of the sticky header; panel switching CSS is generated in page.mjs. */
+.top .tabbar { display: block; overflow: visible; }
+.tabbar .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+.tabbar .wrap::-webkit-scrollbar { display: none; }
+.top .tabbar a { color: var(--text); text-decoration: none; white-space: nowrap; font-size: 15px; font-weight: 500; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px; }
+.tabbar a:hover { background: var(--alt); }
+.tab-panel, .tab-panel section[id], .tab-panel .band { scroll-margin-top: 124px; }
+.tab-next { display: flex; justify-content: flex-end; padding-top: 8px; padding-bottom: 72px; }
+@media (max-width: 560px) { .top .tabbar a { padding: 0 12px; } .tab-next .btn { width: 100%; justify-content: center; } }

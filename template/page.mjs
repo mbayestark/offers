@@ -147,26 +147,67 @@ export function renderPage(c, L) {
   };
 
   // Sections alternate background bands; consecutive "half" sections share one band side by side.
-  const blocks = [];
-  for (const s of c.sections) {
-    if (!render[s.type]) throw new Error(`Unknown section type "${s.type}" (known: ${Object.keys(render).join(', ')})`);
-    const prev = blocks[blocks.length - 1];
-    if (s.half && prev && prev.half && prev.items.length < 2) prev.items.push(s);
-    else blocks.push({ half: !!s.half, items: [s] });
-  }
-  let band = 0;
-  const body = blocks.map((b) => {
-    const s = b.items[0];
-    if (s.type === 'hero') return render.hero(s);
-    if (s.type === 'contact') return `<section id="${esc(s.id)}" class="band contact" aria-labelledby="${esc(s.id)}-h"><div class="wrap">${render.contact(s)}</div></section>`;
-    const cls = band++ % 2 ? 'band alt' : 'band';
-    if (b.items.length > 1) {
-      return `<div class="${cls}"><div class="wrap halves">${b.items.map((x) => `<section id="${esc(x.id)}" aria-labelledby="${esc(x.id)}-h">${render[x.type](x)}</section>`).join('')}</div></div>`;
+  const renderSections = (sections) => {
+    const blocks = [];
+    for (const s of sections) {
+      if (!render[s.type]) throw new Error(`Unknown section type "${s.type}" (known: ${Object.keys(render).join(', ')})`);
+      const prev = blocks[blocks.length - 1];
+      if (s.half && prev && prev.half && prev.items.length < 2) prev.items.push(s);
+      else blocks.push({ half: !!s.half, items: [s] });
     }
-    return `<section id="${esc(s.id)}" class="${cls}" aria-labelledby="${esc(s.id)}-h"><div class="wrap">${render[s.type](s)}</div></section>`;
-  }).join('\n');
+    let band = 0;
+    return blocks.map((b) => {
+      const s = b.items[0];
+      if (s.type === 'hero') return render.hero(s);
+      if (s.type === 'contact') return `<section id="${esc(s.id)}" class="band contact" aria-labelledby="${esc(s.id)}-h"><div class="wrap">${render.contact(s)}</div></section>`;
+      const cls = band++ % 2 ? 'band alt' : 'band';
+      if (b.items.length > 1) {
+        return `<div class="${cls}"><div class="wrap halves">${b.items.map((x) => `<section id="${esc(x.id)}" aria-labelledby="${esc(x.id)}-h">${render[x.type](x)}</section>`).join('')}</div></div>`;
+      }
+      return `<section id="${esc(s.id)}" class="${cls}" aria-labelledby="${esc(s.id)}-h"><div class="wrap">${render[s.type](s)}</div></section>`;
+    }).join('\n');
+  };
 
-  const nav = c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
+  // Optional tabs: c.tabs = [{ id, label, sections: [section ids] }], shown as a second row of the sticky header.
+  // Sections in no tab (e.g. contact) stay outside the panels and always show.
+  // No JavaScript (the CSP has no script-src): each tab is a link to #t-<id>, and CSS shows the panel that is,
+  // or contains, the URL target; the first panel shows when nothing is targeted. Browsers without :has() show
+  // every panel, so the tab bar degrades to an in-page menu.
+  let body, tabCss = '', tabBar = '';
+  if (c.tabs?.length) {
+    const byId = new Map(c.sections.map((s) => [s.id, s]));
+    const inTab = new Set();
+    const panels = c.tabs.map((t, i) => {
+      const secs = t.sections.map((id) => {
+        if (!byId.has(id)) throw new Error(`Tab "${t.id}" lists unknown section "${id}"`);
+        if (inTab.has(id)) throw new Error(`Section "${id}" is in two tabs`);
+        inTab.add(id);
+        return byId.get(id);
+      });
+      sectionNo = 0;
+      const next = c.tabs[i + 1];
+      return `<div class="tab-panel" id="t-${esc(t.id)}" role="region" aria-label="${esc(t.label)}">
+${renderSections(secs)}
+${next ? `<p class="wrap tab-next"><a class="btn primary" href="#t-${esc(next.id)}">${esc(L.tabNext)} ${esc(next.label)} <span aria-hidden="true">→</span></a></p>` : ''}
+</div>`;
+    }).join('\n');
+    const first = c.sections.findIndex((s) => inTab.has(s.id));
+    const before = c.sections.slice(0, first).filter((s) => !inTab.has(s.id));
+    const after = c.sections.slice(first).filter((s) => !inTab.has(s.id));
+    tabBar = `<nav class="tabbar" aria-label="${esc(L.tabsLabel)}"><div class="wrap">${c.tabs.map((t) => `<a href="#t-${esc(t.id)}">${esc(t.label)}</a>`).join('')}</div></nav>`;
+    body = `${renderSections(before)}\n<div class="tabbed">\n${panels}\n</div>\n${renderSections(after)}`;
+    const on = (t) => `body:has(#t-${t.id}:target, #t-${t.id} :target) .tabbar a[href="#t-${t.id}"]`;
+    tabCss = `@supports selector(:has(*)) {
+.tab-panel { display: none; }
+.tab-panel:target, .tab-panel:has(:target), .tabbed:not(:has(.tab-panel:target, .tab-panel :target)) .tab-panel:first-of-type { display: block; }
+body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c.tabs.map(on).join(', ')} { color: var(--brand); background: var(--tint); font-weight: 700; }
+}
+@media print { .tab-panel { display: block !important; } .tabbar, .tab-next { display: none; } }`;
+  } else {
+    body = renderSections(c.sections);
+  }
+
+  const nav = c.tabs?.length ? '' : c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
   const footer = (c.footer || L.footer).replace('{date}', longDate(c.dates.prepared)).replace('{client}', c.client.name);
 
   return { offerUrl, html: (css) => `<!doctype html>
@@ -181,7 +222,7 @@ export function renderPage(c, L) {
 <link rel="canonical" href="${esc(offerUrl)}">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>${css}</style>
+<style>${css}${tabCss}</style>
 </head>
 <body>
 <!--email_off-->
@@ -190,7 +231,7 @@ export function renderPage(c, L) {
   <a class="wordmark${c.client.logo ? ' has-logo' : ''}" href="#top-h">${c.client.logo ? `<img src="${esc(c.client.logo.src)}" alt="${esc(c.client.name)}" width="${c.client.logo.width}" height="${c.client.logo.height}">` : esc(c.client.name)}</a>
   <nav aria-label="${esc(L.navLabel)}">${nav}</nav>
   <a class="btn small-btn" href="#contact">${esc(L.contactButton)}</a>
-</div></header>
+</div>${tabBar}</header>
 <main id="main">
 ${body}
 </main>

@@ -31,6 +31,50 @@
     "alt": "#f7f6f2"
   },
   "footer": "Document confidentiel préparé pour {client} · {date}. Les exemples d’écrans utilisent des données fictives.",
+  "tabs": [
+    {
+      "id": "apercu",
+      "label": "Aperçu",
+      "sections": [
+        "hero",
+        "objectifs"
+      ]
+    },
+    {
+      "id": "offre",
+      "label": "Les niveaux",
+      "sections": [
+        "niveaux",
+        "options"
+      ]
+    },
+    {
+      "id": "exemples-ecrans",
+      "label": "Exemples",
+      "sections": [
+        "exemples"
+      ]
+    },
+    {
+      "id": "pourquoi-moi",
+      "label": "Pourquoi moi",
+      "sections": [
+        "pourquoi",
+        "ia"
+      ]
+    },
+    {
+      "id": "deroulement",
+      "label": "Déroulé et conditions",
+      "sections": [
+        "questions",
+        "deroule",
+        "limites",
+        "conditions",
+        "suite"
+      ]
+    }
+  ],
   "sections": [
     {
       "type": "hero",
@@ -38,7 +82,8 @@
       "heading": "Un site pour présenter vos biens et recevoir des demandes",
       "lead": "Gestion de patrimoine, investissement, développement : un site qui montre vos biens et vos services, inspire confiance, et permet de vous contacter en un geste depuis un téléphone. Je vous propose trois niveaux, pour choisir selon vos besoins et votre budget plutôt que fonctionnalité par fonctionnalité.",
       "primaryTarget": "niveaux",
-      "primaryLabel": "Voir les trois niveaux"
+      "primaryLabel": "Voir les trois niveaux",
+      "id": "hero"
     },
     {
       "type": "cards",
