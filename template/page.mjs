@@ -115,7 +115,7 @@ export function renderPage(c, L) {
         ${t.recommended ? `<p class="badge">${esc(L.tierRecommended)}</p>` : ''}
         <h3 id="${esc(s.id)}-t${n}">${esc(t.name)}</h3>
         <p class="tagline">${esc(t.tagline)}</p>
-        <p class="price"><span>${esc(L.tierPrice)}</span>${esc(t.price)}</p>
+        <p class="price"><span>${esc(L.tierPrice)}</span>${esc(t.price)}${t.recurring ? `<small>${esc(t.recurring)}</small>` : ''}</p>
         <ul class="ticks">${t.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
       </article>`).join('')}
     </div>

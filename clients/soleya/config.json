@@ -7,7 +7,11 @@
     "name": "Soleya Properties",
     "fullName": "Soleya Properties",
     "audience": "Direction",
-    "logo": { "src": "assets/logo.webp", "width": 378, "height": 76 }
+    "logo": {
+      "src": "assets/logo.webp",
+      "width": 378,
+      "height": 76
+    }
   },
   "author": {
     "name": "Mbaye Ndiaye Diouf",
@@ -16,7 +20,7 @@
     "whatsapp": "+221761858766"
   },
   "dates": {
-    "prepared": "2026-12-17",
+    "prepared": "2026-12-18",
     "status": "Proposition, à discuter"
   },
   "theme": {
@@ -43,10 +47,26 @@
       "eyebrow": "Ce que le site apporte",
       "heading": "Quatre choses qu’un site peut faire pour Soleya",
       "items": [
-        { "icon": "home", "title": "Présenter vos biens", "text": "Chaque bien avec ses photos, son prix, son quartier et ses caractéristiques, lisible sur téléphone comme sur ordinateur." },
-        { "icon": "chat", "title": "Être contacté facilement", "text": "Un bouton WhatsApp sur chaque bien, qui ouvre la conversation avec le nom du bien déjà écrit, et un formulaire de contact." },
-        { "icon": "shield", "title": "Inspirer confiance", "text": "Vos trois métiers, votre adresse à Dakar et vos mentions légales, présentés clairement à vos clients et partenaires." },
-        { "icon": "search", "title": "Être trouvé", "text": "Un site bien référencé sur Google et une fiche Google Business, pour apparaître quand on cherche un bien ou une agence." }
+        {
+          "icon": "home",
+          "title": "Présenter vos biens",
+          "text": "Chaque bien avec ses photos, son prix, son quartier et ses caractéristiques, lisible sur téléphone comme sur ordinateur."
+        },
+        {
+          "icon": "chat",
+          "title": "Être contacté facilement",
+          "text": "Un bouton WhatsApp sur chaque bien, qui ouvre la conversation avec le nom du bien déjà écrit, et un formulaire de contact."
+        },
+        {
+          "icon": "shield",
+          "title": "Inspirer confiance",
+          "text": "Vos trois métiers, votre adresse à Dakar et vos mentions légales, présentés clairement à vos clients et partenaires."
+        },
+        {
+          "icon": "search",
+          "title": "Être trouvé",
+          "text": "Un site bien référencé sur Google et une fiche Google Business, pour apparaître quand on cherche un bien ou une agence."
+        }
       ]
     },
     {
@@ -60,7 +80,7 @@
         {
           "name": "Vitrine",
           "tagline": "Être vu et être contacté.",
-          "price": "À définir ensemble",
+          "price": "150 000 FCFA",
           "items": [
             "Site adapté au téléphone, à la tablette et à l’ordinateur",
             "Adresse sécurisée (HTTPS) et hébergement",
@@ -68,13 +88,14 @@
             "Bouton WhatsApp et formulaire de contact",
             "Fiche Google Business et référencement de base",
             "Liens vers vos réseaux sociaux"
-          ]
+          ],
+          "recurring": "puis 15 000 FCFA par mois de maintenance"
         },
         {
           "name": "Agence",
           "tagline": "Gérer vos biens vous-même.",
           "recommended": true,
-          "price": "À définir ensemble",
+          "price": "400 000 FCFA",
           "items": [
             "Tout le niveau Vitrine",
             "Espace d’administration : vous ajoutez, modifiez et retirez vos biens",
@@ -83,12 +104,13 @@
             "Carte interactive des biens",
             "Notification à chaque demande reçue",
             "Bouton « Partager » sur chaque bien"
-          ]
+          ],
+          "recurring": "puis 25 000 FCFA par mois de maintenance"
         },
         {
           "name": "Plateforme",
           "tagline": "Accompagner la croissance.",
-          "price": "À définir ensemble",
+          "price": "800 000 FCFA",
           "items": [
             "Tout le niveau Agence",
             "Suivi des clients et des demandes (CRM)",
@@ -97,10 +119,11 @@
             "Paiement d’acompte en ligne",
             "Publication automatique sur vos réseaux sociaux",
             "Statistiques et référencement suivi dans le temps"
-          ]
+          ],
+          "recurring": "puis 50 000 FCFA par mois de maintenance"
         }
       ],
-      "note": "L’hébergement, le nom de domaine et la maintenance sont des coûts récurrents, présentés à part du prix de création."
+      "note": "La maintenance comprend l’hébergement, le renouvellement du nom de domaine, les mises à jour et le support. Engagement minimum de 6 mois. Si Soleya possède déjà soleya.sn, le nom de domaine reste à son nom."
     },
     {
       "type": "cards",
@@ -110,9 +133,21 @@
       "heading": "À ajouter à n’importe quel niveau",
       "intro": "Ces options restent séparées : vous les ajoutez ou les retirez sans changer de niveau.",
       "items": [
-        { "icon": "globe", "title": "Version anglaise", "text": "Pour la diaspora et les investisseurs étrangers : le site et les fiches des biens en français et en anglais." },
-        { "icon": "camera", "title": "Visite virtuelle", "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer." },
-        { "icon": "wallet", "title": "Paiement en ligne", "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur." }
+        {
+          "icon": "globe",
+          "title": "Version anglaise",
+          "text": "Pour la diaspora et les investisseurs étrangers : le site et les fiches des biens en français et en anglais. Prix : + 30 % du prix du niveau choisi."
+        },
+        {
+          "icon": "camera",
+          "title": "Visite virtuelle",
+          "text": "Une visite à 360° de certains biens, pour les clients qui ne peuvent pas se déplacer. Prix : sur devis."
+        },
+        {
+          "icon": "wallet",
+          "title": "Paiement en ligne",
+          "text": "Un acompte ou des frais payés depuis le site, par Wave, Orange Money ou carte. Demande un accord avec chaque opérateur. Prix : sur devis."
+        }
       ]
     },
     {
@@ -120,13 +155,29 @@
       "id": "questions",
       "nav": "Questions",
       "eyebrow": "Pour bien chiffrer",
-      "heading": "Quatre questions pour vous proposer le bon niveau",
-      "intro": "Vos réponses décident du niveau conseillé et du devis. Un échange de 30 minutes suffit.",
+      "heading": "Quatre questions pour vous conseiller le bon niveau",
+      "intro": "Vos réponses décident du niveau conseillé et du devis final. Un échange de 30 minutes suffit.",
       "items": [
-        { "icon": "home", "title": "Vos biens", "text": "Combien de biens, à quelle fréquence ils changent, et qui les met à jour : vous ou moi ? C’est ce qui décide de l’espace d’administration." },
-        { "icon": "chat", "title": "Vos contacts", "text": "Comment vos clients vous contactent-ils aujourd’hui : WhatsApp, téléphone, passage à l’agence ? Le site suivra cette habitude." },
-        { "icon": "wallet", "title": "Le paiement", "text": "Souhaitez-vous recevoir des acomptes ou des frais en ligne, ou le site sert-il uniquement à présenter et à être contacté ?" },
-        { "icon": "calendar", "title": "Budget et date", "text": "Quelle fourchette de budget, et y a-t-il une date ou un événement pour la mise en ligne ?" }
+        {
+          "icon": "home",
+          "title": "Vos biens",
+          "text": "Combien de biens, à quelle fréquence ils changent, et qui les met à jour : vous ou moi ? C’est ce qui décide de l’espace d’administration."
+        },
+        {
+          "icon": "chat",
+          "title": "Vos contacts",
+          "text": "Comment vos clients vous contactent-ils aujourd’hui : WhatsApp, téléphone, passage à l’agence ? Le site suivra cette habitude."
+        },
+        {
+          "icon": "wallet",
+          "title": "Le paiement",
+          "text": "Souhaitez-vous recevoir des acomptes ou des frais en ligne, ou le site sert-il uniquement à présenter et à être contacté ?"
+        },
+        {
+          "icon": "calendar",
+          "title": "La date",
+          "text": "Y a-t-il une date ou un événement pour la mise en ligne ? Cela fixe le calendrier de chaque étape."
+        }
       ]
     },
     {
@@ -137,10 +188,30 @@
       "heading": "De l’échange à la mise en ligne",
       "intro": "Vous validez chaque étape avant de passer à la suivante.",
       "items": [
-        { "label": "Étape 1", "title": "Échange", "text": "Les quatre questions, vos langues (français, anglais), votre nom de domaine et l’existant : site, liste de biens.", "when": "À définir ensemble" },
-        { "label": "Étape 2", "title": "Maquette", "text": "Les pages principales aux couleurs de Soleya, à valider avant toute construction.", "when": "À définir ensemble" },
-        { "label": "Étape 3", "title": "Construction", "text": "Le site selon le niveau choisi, avec vos photos et vos textes, puis une revue avec vous.", "when": "À définir ensemble" },
-        { "label": "Étape 4", "title": "Mise en ligne", "text": "Nom de domaine, adresse sécurisée, fiche Google Business, et une prise en main si vous gérez les biens vous-même.", "when": "À définir ensemble" }
+        {
+          "label": "Étape 1",
+          "title": "Échange",
+          "text": "Les quatre questions, vos langues (français, anglais), votre nom de domaine et l’existant : site, liste de biens.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 2",
+          "title": "Maquette",
+          "text": "Les pages principales aux couleurs de Soleya, à valider avant toute construction.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 3",
+          "title": "Construction",
+          "text": "Le site selon le niveau choisi, avec vos photos et vos textes, puis une revue avec vous.",
+          "when": "À définir ensemble"
+        },
+        {
+          "label": "Étape 4",
+          "title": "Mise en ligne",
+          "text": "Nom de domaine, adresse sécurisée, fiche Google Business, et une prise en main si vous gérez les biens vous-même.",
+          "when": "À définir ensemble"
+        }
       ],
       "startAt": 1
     },
@@ -164,12 +235,30 @@
       "heading": "Conditions",
       "half": true,
       "items": [
-        { "label": "Prix de création, selon le niveau", "value": "À définir ensemble" },
-        { "label": "Hébergement et nom de domaine (chaque année)", "value": "À définir ensemble" },
-        { "label": "Maintenance après la mise en ligne", "value": "À définir ensemble" },
-        { "label": "Nombre de séries de modifications incluses", "value": "À définir ensemble" },
-        { "label": "Échéancier de paiement", "value": "À définir ensemble" },
-        { "label": "Photos et textes des biens", "value": "À définir ensemble" }
+        {
+          "label": "Prix de création",
+          "value": "Vitrine 150 000 FCFA · Agence 400 000 FCFA · Plateforme 800 000 FCFA"
+        },
+        {
+          "label": "Maintenance (hébergement et nom de domaine inclus)",
+          "value": "15 000 FCFA, 25 000 FCFA ou 50 000 FCFA par mois selon le niveau, 6 mois minimum"
+        },
+        {
+          "label": "Options",
+          "value": "Version anglaise : + 30 % · Visite virtuelle et paiement en ligne : sur devis"
+        },
+        {
+          "label": "Échéancier de paiement",
+          "value": "50 % à la signature, 50 % à la mise en ligne"
+        },
+        {
+          "label": "Séries de modifications incluses",
+          "value": "2, les suivantes facturées à part"
+        },
+        {
+          "label": "Photos et textes des biens",
+          "value": "À définir ensemble"
+        }
       ]
     },
     {

@@ -142,6 +142,7 @@ section[id] { scroll-margin-top: 72px; }
 .ticks li { position: relative; padding-left: 30px; font-size: 16px; }
 .ticks li::before { content: "✓" / ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--tint); color: var(--brand);
                     font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.tier .price small { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .tiers-note { margin-top: 24px; color: var(--muted); font-size: 15px; }
 
 /* Halves: limits + conditions */
