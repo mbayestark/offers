@@ -1,0 +1,350 @@
+<!doctype html>
+<!-- Fictional Soleya site used ONLY to make the proposal's example screenshots (not deployed).
+     Every listing, price, name and date here is invented. Regenerate: node clients/soleya/mockup/shoot.cjs -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soleya Properties · exemple</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(../../../template/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; src: url(../../../template/fonts/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../../../template/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../../../template/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+:root { --navy: #13213c; --navy-2: #1d2f52; --gold: #e0a527; --gold-ink: #8a5a00; --cream: #faf6ee; --line: #e6e1d6; --muted: #5d6474; --ok: #1f7a4d; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--navy); background: #fff; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.screen { display: none; }
+body[data-screen="home"] #home, body[data-screen="search"] #search, body[data-screen="admin"] #admin,
+body[data-screen="crm"] #crm, body[data-screen="listing"] #listing, body[data-screen="msearch"] #msearch { display: block; }
+h1, h2, h3, p { margin: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid transparent; white-space: nowrap; }
+.btn.navy { background: var(--navy); color: #fff; }
+.btn.gold { background: var(--gold); color: var(--navy); }
+.btn.line { border-color: var(--line); background: #fff; }
+.btn.wa { background: #1f8f4e; color: #fff; }
+.wa-ico { width: 16px; height: 16px; }
+/* Site header */
+.site-top { height: 68px; display: flex; align-items: center; gap: 32px; padding: 0 48px; border-bottom: 1px solid var(--line); background: #fff; }
+.site-top img { height: 34px; }
+.site-top nav { display: flex; gap: 26px; font-weight: 500; font-size: 14px; color: #3b4458; }
+.site-top nav .on { color: var(--navy); box-shadow: inset 0 -2px 0 var(--gold); padding-bottom: 4px; }
+.site-top .btn { margin-left: auto; }
+/* Listing cards */
+.card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.card .pic { position: relative; aspect-ratio: 16/10; }
+.card .pic svg { display: block; width: 100%; height: 100%; }
+.tag { position: absolute; left: 10px; top: 10px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.rent { background: var(--navy); color: #fff; }
+.card .body { padding: 12px 14px 14px; }
+.price { font-weight: 700; font-size: 17px; }
+.price small { font-weight: 500; font-size: 13px; color: var(--muted); }
+.card h3 { font-size: 14px; font-weight: 600; margin-top: 2px; }
+.where { color: var(--muted); font-size: 13px; }
+.specs { display: flex; gap: 12px; color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+/* Home */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; padding: 44px 48px 30px; background: var(--cream); align-items: center; }
+.kick { color: var(--gold-ink); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.hero h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; margin-top: 10px; }
+.hero p.dmd { color: var(--muted); font-size: 16px; margin-top: 14px; max-width: 480px; }
+.hero .acts { display: flex; gap: 10px; margin-top: 22px; }
+.hero .art { border-radius: 18px; overflow: hidden; height: 250px; }
+.hero .art svg { width: 100%; height: 100%; display: block; }
+.trio { display: flex; gap: 22px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+.trio b { display: block; color: var(--navy); font-size: 14px; }
+.section { padding: 26px 48px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+.section-head h2 { font-size: 22px; letter-spacing: -.01em; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+/* Search (Agence) */
+.search { display: grid; grid-template-columns: 230px 1fr 400px; height: calc(100vh - 68px); }
+.filters { border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #fcfbf8; }
+.filters h2 { font-size: 16px; }
+.f label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; }
+.seg span { text-align: center; padding: 7px 0; font-weight: 600; font-size: 13px; }
+.seg .on { background: var(--navy); color: #fff; }
+.sel { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; font-size: 13.5px; display: flex; justify-content: space-between; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 13px; background: #fff; }
+.chip.on { border-color: var(--navy); background: var(--navy); color: #fff; }
+.range { height: 4px; background: var(--line); border-radius: 4px; position: relative; margin: 14px 4px 6px; }
+.range i { position: absolute; left: 0; width: 62%; height: 4px; background: var(--gold); border-radius: 4px; }
+.range b { position: absolute; left: 62%; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--navy); margin-left: -8px; }
+.results { padding: 18px 20px; overflow: hidden; }
+.results .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.results .bar h2 { font-size: 18px; }
+.results .bar span { color: var(--muted); font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.map { position: relative; background: #e9eef3; overflow: hidden; border-left: 1px solid var(--line); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin { position: absolute; transform: translate(-50%, -100%); background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; box-shadow: 0 4px 10px rgba(19,33,60,.25); }
+.pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--navy); border-bottom: 0; }
+.pin.hot { background: var(--gold); color: var(--navy); }
+.pin.hot::after { border-top-color: var(--gold); }
+/* Back office */
+.bo { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; background: #f6f5f1; }
+.side { background: var(--navy); color: #c9d1e2; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+.side .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; letter-spacing: .12em; font-size: 14px; padding: 4px 8px 18px; }
+.side .brand svg { width: 30px; }
+.side a { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: 8px; font-size: 14px; color: inherit; text-decoration: none; }
+.side a.on { background: rgba(255,255,255,.1); color: #fff; font-weight: 600; }
+.side a em { font-style: normal; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+.side .who { margin-top: auto; font-size: 12.5px; padding: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+.main { padding: 22px 28px; }
+.main-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.main-top h1 { font-size: 22px; }
+.crumb { color: var(--muted); font-size: 13px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.form { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.fld label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+.inp { border: 1px solid #d9d4c8; border-radius: 9px; padding: 8px 11px; font-size: 14px; background: #fff; min-height: 38px; }
+.inp.area { min-height: 86px; color: #3b4458; }
+.full { grid-column: 1 / -1; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.photos .ph { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; position: relative; }
+.photos .ph svg { width: 100%; height: 100%; display: block; }
+.photos .ph b { position: absolute; left: 6px; top: 6px; background: var(--gold); color: var(--navy); font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+.photos .add { border: 2px dashed #d9d4c8; border-radius: 10px; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; aspect-ratio: 4/3; }
+.switch { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.switch i { width: 38px; height: 22px; border-radius: 999px; background: var(--ok); position: relative; }
+.switch i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.preview-line { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+/* CRM */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.kpi b { display: block; font-size: 22px; margin-top: 2px; }
+.kpi small { color: var(--ok); font-weight: 600; font-size: 12px; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.col { background: #efede7; border-radius: 12px; padding: 10px; }
+.col h3 { font-size: 13px; display: flex; justify-content: space-between; margin: 2px 4px 10px; }
+.col h3 span { color: var(--muted); font-weight: 500; }
+.dmd { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; margin-bottom: 8px; font-size: 13px; }
+.dmd b { display: block; font-size: 13.5px; }
+.dmd .p { color: var(--muted); }
+.dmd .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; font-size: 12px; color: var(--muted); }
+.src { font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #e7f3ec; color: #17603b; }
+.src.web { background: #eef0f6; color: var(--navy); }
+.src.call { background: #fbefd8; color: var(--gold-ink); }
+.ag { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+/* Phone screens */
+.m { width: 390px; }
+.m-top { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.m-top img { height: 26px; }
+.m-top .burger { width: 22px; height: 14px; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); position: relative; }
+.m-top .burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid var(--navy); }
+.m-hero { position: relative; aspect-ratio: 4/3; }
+.m-hero svg { width: 100%; height: 100%; display: block; }
+.m-hero .count { position: absolute; right: 12px; bottom: 12px; background: rgba(19,33,60,.8); color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+.m-body { padding: 16px; }
+.m-body .price { font-size: 22px; }
+.m-body h1 { font-size: 18px; margin-top: 2px; }
+.m-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.m-specs div { background: var(--cream); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+.m-specs b { display: block; color: var(--navy); font-size: 15px; }
+.m-body p.desc { color: #3b4458; font-size: 14px; }
+.m-body ul { margin: 12px 0 0; padding-left: 18px; color: #3b4458; font-size: 14px; }
+.m-bar { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 12px 16px 18px; background: #fff; border-top: 1px solid var(--line); }
+.m-bar .btn { justify-content: center; height: 48px; font-size: 15px; }
+.m-filters { display: flex; gap: 8px; padding: 12px 16px; overflow: hidden; border-bottom: 1px solid var(--line); }
+.m-list { padding: 12px 16px; display: grid; gap: 14px; }
+.m-list .card .pic { aspect-ratio: 16/9; }
+.m-count { display: flex; justify-content: space-between; padding: 12px 16px 0; font-size: 13px; color: var(--muted); }
+.m-count b { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- Vitrine: home page -->
+<section class="screen" id="home">
+  <header class="site-top"><img src="../assets/logo.webp" alt="Soleya Properties">
+    <nav><span class="on">Acheter</span><span>Louer</span><span>Gestion de patrimoine</span><span>Investir</span><span>Contact</span></nav>
+    <span class="btn wa" data-wa>WhatsApp</span></header>
+  <div class="hero">
+    <div>
+      <p class="kick">Immobilier à Dakar</p>
+      <h1>Achetez, louez et faites gérer votre bien en toute confiance.</h1>
+      <p class="lead">Villas, appartements, bureaux et terrains, sélectionnés et suivis par l’équipe Soleya.</p>
+      <div class="acts"><span class="btn navy">Voir les biens</span><span class="btn line">Confier mon bien</span></div>
+      <div class="trio"><div><b>Gestion de patrimoine</b>Location et suivi</div><div><b>Investissement</b>Conseil et accompagnement</div><div><b>Développement</b>Programmes neufs</div></div>
+    </div>
+    <div class="art" data-art="tower"></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h2>Biens à la une</h2><span class="btn line">Tous les biens</span></div>
+    <div class="grid3" data-cards="0,1,3"></div>
+  </div>
+</section>
+
+<!-- Agence: search with filters and map -->
+<section class="screen" id="search">
+  <header class="site-top"><img src="../assets/logo.webp" alt="Soleya Properties">
+    <nav><span class="on">Acheter</span><span>Louer</span><span>Gestion de patrimoine</span><span>Investir</span><span>Contact</span></nav>
+    <span class="btn wa" data-wa>WhatsApp</span></header>
+  <div class="search">
+    <aside class="filters">
+      <h2>Filtres</h2>
+      <div class="f"><label>Transaction</label><div class="seg"><span class="on">Vente</span><span>Location</span></div></div>
+      <div class="f"><label>Type de bien</label><div class="chips"><span class="chip on">Villa</span><span class="chip on">Appartement</span><span class="chip">Bureau</span><span class="chip">Terrain</span></div></div>
+      <div class="f"><label>Quartier</label><div class="sel">Almadies, Ngor, Point E <span>▾</span></div></div>
+      <div class="f"><label>Prix maximum</label><div class="range"><i></i><b></b></div><div class="where">Jusqu’à 450 000 000 FCFA</div></div>
+      <div class="f"><label>Chambres</label><div class="chips"><span class="chip">1+</span><span class="chip on">2+</span><span class="chip">3+</span><span class="chip">4+</span></div></div>
+      <span class="btn navy" style="justify-content:center">Afficher 4 biens</span>
+    </aside>
+    <div class="results">
+      <div class="bar"><h2>4 biens à vendre</h2><span>Trier : prix croissant ▾</span></div>
+      <div class="grid2" data-cards="2,6,3,0"></div>
+    </div>
+    <div class="map" data-map></div>
+  </div>
+</section>
+
+<!-- Agence: back office, new listing -->
+<section class="screen" id="admin">
+  <div class="bo">
+    <nav class="side" data-side="biens"></nav>
+    <div class="main">
+      <div class="main-top"><div><p class="crumb">Biens › Nouveau bien</p><h1>Ajouter un bien</h1></div>
+        <div style="display:flex;gap:10px"><span class="btn line">Aperçu</span><span class="btn navy">Publier le bien</span></div></div>
+      <div class="form">
+        <div class="panel"><div class="fields">
+          <div class="fld full"><label>Titre</label><div class="inp">Appartement F4 avec terrasse</div></div>
+          <div class="fld"><label>Transaction</label><div class="inp">Vente</div></div>
+          <div class="fld"><label>Type</label><div class="inp">Appartement</div></div>
+          <div class="fld"><label>Quartier</label><div class="inp">Mermoz</div></div>
+          <div class="fld"><label>Prix (FCFA)</label><div class="inp">135 000 000</div></div>
+          <div class="fld"><label>Chambres</label><div class="inp">3</div></div>
+          <div class="fld"><label>Surface (m²)</label><div class="inp">125</div></div>
+          <div class="fld full"><label>Description</label><div class="inp area">Au 4e étage d’une résidence récente : séjour lumineux, cuisine équipée, grande terrasse, deux places de parking et gardiennage.</div></div>
+        </div></div>
+        <div class="panel">
+          <div class="fld"><label>Photos (3)</label></div>
+          <div class="photos"><div class="ph" data-art="living"><b>Principale</b></div><div class="ph" data-art="apt"></div><div class="ph" data-art="kitchen"></div><div class="add">+ Ajouter<br>des photos</div></div>
+          <div class="preview-line"><span class="switch"><i></i>Publié sur le site</span></div>
+          <div class="preview-line"><span class="switch"><i></i>Afficher en « Biens à la une »</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Plateforme: CRM -->
+<section class="screen" id="crm">
+  <div class="bo">
+    <nav class="side" data-side="demandes"></nav>
+    <div class="main">
+      <div class="main-top"><div><p class="crumb">Suivi des clients</p><h1>Demandes</h1></div><div style="display:flex;gap:10px"><span class="btn line">Tous les agents ▾</span><span class="btn navy">+ Nouvelle demande</span></div></div>
+      <div class="kpis">
+        <div class="kpi"><span>Demandes ce mois</span><b>38</b><small>+9 par rapport à novembre</small></div>
+        <div class="kpi"><span>Via WhatsApp</span><b>24</b><small>63 %</small></div>
+        <div class="kpi"><span>Visites prévues</span><b>2</b><small>cette semaine</small></div>
+        <div class="kpi"><span>Délai de première réponse</span><b>2 h</b><small>en moyenne</small></div>
+      </div>
+      <div class="board">
+        <div class="col"><h3>Nouvelles <span>3</span></h3>
+          <div class="dmd"><b>Fatou S.</b><span class="p">Villa F6, Almadies</span><div class="meta"><span class="src">WhatsApp</span><span>Aujourd’hui</span></div></div>
+          <div class="dmd"><b>Jean-Marc L.</b><span class="p">Bureau 120 m², Plateau</span><div class="meta"><span class="src web">Formulaire</span><span>Aujourd’hui</span></div></div>
+          <div class="dmd"><b>Aminata K.</b><span class="p">Location F3, Mermoz</span><div class="meta"><span class="src">WhatsApp</span><span>16 déc.</span></div></div>
+        </div>
+        <div class="col"><h3>Visite prévue <span>2</span></h3>
+          <div class="dmd"><b>Ousmane B.</b><span class="p">Duplex F5, Ngor · 19 déc., 10 h</span><div class="meta"><span class="src call">Appel</span><span class="ag">AD</span></div></div>
+          <div class="dmd"><b>Claire M.</b><span class="p">Appartement F4, Mermoz · 20 déc.</span><div class="meta"><span class="src">WhatsApp</span><span class="ag">MS</span></div></div>
+        </div>
+        <div class="col"><h3>Offre en cours <span>2</span></h3>
+          <div class="dmd"><b>Ibrahima T.</b><span class="p">Appartement F3, Point E</span><div class="meta"><span class="src">WhatsApp</span><span class="ag">AD</span></div></div>
+          <div class="dmd"><b>Société fictive SARL</b><span class="p">Bureau 120 m², Plateau</span><div class="meta"><span class="src web">Formulaire</span><span class="ag">MS</span></div></div>
+        </div>
+        <div class="col"><h3>Conclues <span>2</span></h3>
+          <div class="dmd"><b>Mariama D.</b><span class="p">Terrain 300 m², Diamniadio</span><div class="meta"><span class="src">WhatsApp</span><span class="ag">AD</span></div></div>
+          <div class="dmd"><b>Paul A.</b><span class="p">Location F4, Mermoz</span><div class="meta"><span class="src call">Appel</span><span class="ag">MS</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vitrine, phone: listing page with WhatsApp -->
+<section class="screen m" id="listing">
+  <div class="m-top"><img src="../assets/logo.webp" alt="Soleya Properties"><span class="burger"></span></div>
+  <div class="m-hero" data-art="villa"><span class="count">1 / 12</span></div>
+  <div class="m-body">
+    <p class="price" data-price="0"></p>
+    <h1>Villa F6 avec piscine</h1>
+    <p class="where">Almadies, Dakar · Vente</p>
+    <div class="m-specs"><div><b>6</b>chambres</div><div><b>450 m²</b>habitables</div><div><b>800 m²</b>terrain</div></div>
+    <p class="desc">Villa lumineuse à quelques minutes de la plage : grand séjour ouvert sur le jardin, piscine, suite parentale et studio indépendant.</p>
+    <ul><li>Piscine et jardin arboré</li><li>Groupe électrogène et forage</li></ul>
+  </div>
+  <div class="m-bar"><span class="btn line">Appeler</span><span class="btn wa" data-wa>Écrire sur WhatsApp</span></div>
+</section>
+
+<!-- Agence, phone: search with filters -->
+<section class="screen m" id="msearch">
+  <div class="m-top"><img src="../assets/logo.webp" alt="Soleya Properties"><span class="burger"></span></div>
+  <div class="m-filters"><span class="chip on">Location</span><span class="chip on">Mermoz ✕</span><span class="chip on">2+ ch. ✕</span><span class="chip">Prix ▾</span></div>
+  <div class="m-count"><span><b>3 biens</b> à louer</span><span>Carte</span></div>
+  <div class="m-list" data-cards="1,4,7"></div>
+</section>
+
+<script>
+const N = '\u00a0';
+const fcfa = (n) => n.toLocaleString('fr-FR').replace(/\s/g, N) + N + 'FCFA';
+// Fictional listings.
+const L = [
+  { t: 'Villa F6 avec piscine', q: 'Almadies', sale: true, p: 420000000, ch: 6, m2: 450, art: 'villa' },
+  { t: 'Appartement F4 vue mer', q: 'Mermoz', sale: false, p: 900000, ch: 3, m2: 140, art: 'apt' },
+  { t: 'Appartement F3 neuf', q: 'Point E', sale: true, p: 95000000, ch: 2, m2: 98, art: 'tower' },
+  { t: 'Duplex F5 avec terrasse', q: 'Ngor', sale: true, p: 260000000, ch: 4, m2: 220, art: 'duplex' },
+  { t: 'Appartement F3 meublé', q: 'Mermoz', sale: false, p: 650000, ch: 2, m2: 95, art: 'living' },
+  { t: 'Bureau 120 m²', q: 'Plateau', sale: false, p: 1500000, ch: 0, m2: 120, art: 'office' },
+  { t: 'Villa F5 avec jardin', q: 'Ngor', sale: true, p: 185000000, ch: 4, m2: 260, art: 'villa2' },
+  { t: 'Appartement F4 rénové', q: 'Mermoz', sale: false, p: 750000, ch: 3, m2: 130, art: 'kitchen' },
+];
+// Flat illustrations instead of photos (no real photos in the example).
+let gid = 0;
+const sky = (a, b) => (gid++, `<defs><linearGradient id="g${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#g${gid})"/>`);
+const sun = (x, y) => `<circle cx="${x}" cy="${y}" r="22" fill="#f4c25a" opacity=".9"/>`;
+const ART = {
+  villa: () => `${sky('#9cc6e8', '#f3e3c3')}${sun(320, 60)}<rect y="185" width="400" height="65" fill="#7fa36a"/><rect x="70" y="105" width="250" height="90" fill="#f7f1e6"/><rect x="60" y="96" width="270" height="12" fill="#e3d6bf"/><rect x="190" y="70" width="110" height="35" fill="#f7f1e6"/><rect x="185" y="64" width="120" height="9" fill="#e3d6bf"/><g fill="#5c7f9c"><rect x="92" y="125" width="40" height="34"/><rect x="146" y="125" width="40" height="34"/><rect x="205" y="78" width="30" height="20"/><rect x="250" y="78" width="30" height="20"/></g><rect x="210" y="130" width="34" height="65" fill="#a0764b"/><rect x="40" y="200" width="160" height="22" rx="4" fill="#59b6d9"/><circle cx="345" cy="170" r="26" fill="#4f7d45"/><rect x="342" y="170" width="6" height="30" fill="#6e5133"/>`,
+  villa2: () => `${sky('#a8cde6', '#f6ead2')}${sun(80, 55)}<rect y="190" width="400" height="60" fill="#86a96f"/><rect x="110" y="110" width="200" height="85" fill="#efe6d6"/><path d="M95 112 210 60l115 52z" fill="#c46b45"/><g fill="#5c7f9c"><rect x="130" y="135" width="36" height="30"/><rect x="250" y="135" width="36" height="30"/></g><rect x="192" y="140" width="34" height="55" fill="#8b5e3c"/><circle cx="60" cy="175" r="24" fill="#4f7d45"/><circle cx="350" cy="178" r="20" fill="#5b8c4f"/>`,
+  apt: () => `${sky('#8fc0e6', '#f5e2c4')}<rect y="205" width="400" height="45" fill="#3f88b8"/><rect x="120" y="40" width="160" height="170" fill="#f2ede4"/><g fill="#6d93b3">${[0,1,2,3,4,5].map(r=>[0,1,2,3].map(c=>`<rect x="${135+c*36}" y="${55+r*25}" width="24" height="15"/>`).join('')).join('')}</g><rect x="40" y="110" width="70" height="100" fill="#e1d8c8"/><rect x="295" y="90" width="70" height="120" fill="#e9e1d3"/>${sun(340, 45)}`,
+  tower: () => `${sky('#2e4f80', '#f2b866')}<rect y="215" width="400" height="35" fill="#24456e"/><rect x="160" y="25" width="90" height="195" fill="#1d2f52"/><g fill="#f6cf7a">${[...Array(12)].map((_,r)=>[0,1,2].map(c=>((r*3+c)%4?`<rect x="${170+c*26}" y="${35+r*15}" width="18" height="8"/>`:'')).join('')).join('')}</g><rect x="60" y="120" width="80" height="100" fill="#2a3f63"/><rect x="270" y="95" width="70" height="125" fill="#263a5c"/><g fill="#f6cf7a" opacity=".8"><rect x="75" y="135" width="12" height="7"/><rect x="105" y="155" width="12" height="7"/><rect x="285" y="115" width="12" height="7"/><rect x="310" y="150" width="12" height="7"/></g>`,
+  duplex: () => `${sky('#9bc7e6', '#f5e6cc')}${sun(330, 50)}<rect y="195" width="400" height="55" fill="#88a874"/><rect x="90" y="80" width="220" height="120" fill="#f3ece0"/><rect x="80" y="74" width="240" height="10" fill="#d8c8ad"/><rect x="90" y="138" width="220" height="6" fill="#d8c8ad"/><g fill="#5c7f9c"><rect x="110" y="96" width="50" height="32"/><rect x="240" y="96" width="50" height="32"/><rect x="110" y="152" width="50" height="34"/></g><rect x="185" y="150" width="34" height="48" fill="#8b5e3c"/><rect x="230" y="152" width="60" height="34" fill="#7fb5cf"/>`,
+  living: () => `<rect width="400" height="250" fill="#f3ece1"/><rect x="40" y="30" width="200" height="120" fill="#9fcbe6"/><rect x="40" y="105" width="200" height="45" fill="#4f9bc4"/><rect x="40" y="30" width="200" height="120" fill="none" stroke="#e8dfd0" stroke-width="6"/><rect x="0" y="190" width="400" height="60" fill="#e2d4bd"/><rect x="200" y="150" width="170" height="45" rx="18" fill="#efe6d8"/><rect x="215" y="135" width="140" height="30" rx="14" fill="#f8f3ea"/><ellipse cx="130" cy="205" rx="55" ry="10" fill="#d9c7a8"/><rect x="290" y="50" width="60" height="70" fill="#e0a527" opacity=".35"/>`,
+  kitchen: () => `<rect width="400" height="250" fill="#f1ede6"/><rect x="0" y="150" width="400" height="100" fill="#e4dccd"/><rect x="40" y="120" width="320" height="40" fill="#13213c"/><rect x="40" y="115" width="320" height="8" fill="#d9d2c4"/><rect x="60" y="40" width="120" height="50" fill="#fff" stroke="#d9d2c4"/><rect x="230" y="40" width="110" height="50" fill="#fff" stroke="#d9d2c4"/><circle cx="300" cy="104" r="7" fill="#e0a527"/><rect x="120" y="175" width="160" height="12" fill="#c9b89a"/>`,
+  office: () => `${sky('#a5c8e3', '#eef1f4')}<rect y="215" width="400" height="35" fill="#9aa3ad"/><rect x="130" y="35" width="140" height="185" fill="#5d7896"/><g fill="#cfe0ef">${[...Array(9)].map((_,r)=>`<rect x="140" y="${45+r*19}" width="120" height="11"/>`).join('')}</g><rect x="50" y="100" width="70" height="120" fill="#8094aa"/><rect x="285" y="80" width="70" height="140" fill="#7489a0"/>`,
+};
+const art = (k) => `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[k]()}</svg>`;
+const card = (l) => `<article class="card"><div class="pic">${art(l.art)}<span class="tag${l.sale ? '' : ' rent'}">${l.sale ? 'Vente' : 'Location'}</span></div>
+  <div class="body"><p class="price">${fcfa(l.p)}${l.sale ? '' : ' <small>/ mois</small>'}</p><h3>${l.t}</h3><p class="where">${l.q}, Dakar</p>
+  <div class="specs">${l.ch ? `<span>${l.ch} ch.</span>` : ''}<span>${l.m2} m²</span><span>Réf. SP-${String(102 + L.indexOf(l))}</span></div></div></article>`;
+document.querySelectorAll('[data-cards]').forEach((el) => { el.innerHTML = el.dataset.cards.split(',').map((i) => card(L[+i])).join(''); });
+document.querySelectorAll('[data-art]').forEach((el) => { el.insertAdjacentHTML('afterbegin', art(el.dataset.art)); });
+document.querySelectorAll('[data-price]').forEach((el) => { el.textContent = fcfa(L[+el.dataset.price].p); });
+const WA = '<svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+document.querySelectorAll('[data-wa]').forEach((el) => el.insertAdjacentHTML('afterbegin', WA));
+const SUN = '<svg viewBox="0 0 40 24" aria-hidden="true"><path d="M8 20a12 12 0 0 1 24 0z" fill="#e0a527"/><path d="M20 2v5M8 6l3 3M32 6l-3 3M2 13h4M34 13h4" stroke="#e0a527" stroke-width="2.4" stroke-linecap="round"/><path d="M2 22.5h36" stroke="#fff" stroke-width="2"/></svg>';
+document.querySelectorAll('[data-side]').forEach((el) => {
+  const on = el.dataset.side;
+  el.innerHTML = `<div class="brand">${SUN}SOLEYA</div>
+    <a ${on === 'biens' ? 'class="on"' : ''}>Biens <span>42</span></a>
+    <a ${on === 'demandes' ? 'class="on"' : ''}>Demandes <em>3</em></a>
+    <a>Visites</a><a>Clients</a><a>Statistiques</a><a>Paramètres</a>
+    <div class="who">Compte de démonstration<br><span style="opacity:.7">Administrateur</span></div>`;
+});
+// Stylised map of Dakar's peninsula (not to scale) with price pins.
+document.querySelectorAll('[data-map]').forEach((el) => {
+  el.innerHTML = `<svg viewBox="0 0 400 732" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="732" fill="#bcd9ec"/>
+    <path d="M30 170 C70 120 150 110 200 150 C250 190 260 260 300 300 C340 340 380 380 400 420 L400 732 L120 732 C140 640 110 560 70 500 C40 450 10 380 20 300 C25 250 10 210 30 170z" fill="#f1ece2"/>
+    <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M60 230 C140 260 220 300 300 380 C330 410 360 470 380 560"/><path d="M120 200 C140 320 170 420 220 520 C250 590 260 660 270 732"/><path d="M60 360 C140 380 230 420 330 470"/></g>
+    <g fill="#5d6474" font-family="Inter, sans-serif" font-size="15" font-weight="600"><text x="45" y="205">Almadies</text><text x="150" y="168">Ngor</text><text x="130" y="330">Mermoz</text><text x="215" y="430">Point E</text><text x="250" y="640">Plateau</text></g>
+    <text x="250" y="110" fill="#6b8fa8" font-family="Inter, sans-serif" font-size="14" font-style="italic">Océan Atlantique</text></svg>
+    <span class="pin hot" style="left:26%;top:24%">420 M</span><span class="pin" style="left:52%;top:19%">260 M</span><span class="pin" style="left:62%;top:55%">95 M</span><span class="pin" style="left:56%;top:30%">185 M</span>`;
+});
+document.body.dataset.screen = location.hash.slice(1) || 'home';
+</script>
+</body>
+</html>

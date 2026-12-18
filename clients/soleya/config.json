@@ -30,7 +30,7 @@
     "accent": "#e0a527",
     "alt": "#f7f6f2"
   },
-  "footer": "Document confidentiel préparé pour {client} · {date}.",
+  "footer": "Document confidentiel préparé pour {client} · {date}. Les exemples d’écrans utilisent des données fictives.",
   "sections": [
     {
       "type": "hero",
@@ -124,6 +124,67 @@
         }
       ],
       "note": "La maintenance comprend l’hébergement, le renouvellement du nom de domaine, les mises à jour et le support. Engagement minimum de 6 mois. Si Soleya possède déjà soleya.sn, le nom de domaine reste à son nom."
+    },
+    {
+      "type": "gallery",
+      "id": "exemples",
+      "nav": "Exemples",
+      "heading": "À quoi cela pourrait ressembler",
+      "intro": "Exemples avec des biens, des prix et des noms inventés. Le design final sera fait avec vous, à partir de vos photos et de vos textes.",
+      "items": [
+        {
+          "src": "assets/exemple-vitrine-accueil.webp",
+          "alt": "Exemple de page d’accueil : présentation de Soleya, boutons Voir les biens et WhatsApp, biens à la une",
+          "caption": "Vitrine · La page d’accueil et vos biens à la une.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/exemple-agence-recherche.webp",
+          "alt": "Exemple de recherche : filtres par transaction, type, quartier, prix et chambres, résultats et carte de Dakar",
+          "caption": "Agence · La recherche avec filtres et carte.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/exemple-agence-ajout-bien.webp",
+          "alt": "Exemple d’espace d’administration : formulaire d’ajout d’un bien avec photos et bouton Publier",
+          "caption": "Agence · Votre équipe ajoute un bien sans passer par moi.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/exemple-plateforme-demandes.webp",
+          "alt": "Exemple de suivi des demandes : colonnes Nouvelles, Visite prévue, Offre en cours, Conclues",
+          "caption": "Plateforme · Chaque demande suivie jusqu’à la signature.",
+          "frame": "browser",
+          "width": 1280,
+          "height": 800
+        },
+        {
+          "src": "assets/exemple-vitrine-fiche-mobile.webp",
+          "alt": "Exemple de fiche d’un bien sur téléphone avec boutons Appeler et Écrire sur WhatsApp",
+          "caption": "Vitrine · La fiche d’un bien, avec WhatsApp en un geste.",
+          "frame": "phone",
+          "width": 1170,
+          "height": 1992
+        },
+        {
+          "src": "assets/exemple-agence-recherche-mobile.webp",
+          "alt": "Exemple de recherche sur téléphone avec filtres Location, Mermoz et 2 chambres",
+          "caption": "Agence · La recherche sur téléphone.",
+          "frame": "phone",
+          "width": 1170,
+          "height": 1992
+        }
+      ],
+      "phonesText": {
+        "title": "Pensé d’abord pour le téléphone",
+        "text": "La plupart de vos visiteurs arriveront depuis un téléphone, souvent par un lien partagé sur WhatsApp. Chaque fiche se lit et se partage facilement, et le bouton pour vous écrire reste toujours visible."
+      }
     },
     {
       "type": "cards",
