@@ -30,8 +30,13 @@ export const ICONS = {
   star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
 };
 
-export function renderPage(c, L) {
+// opts.full: the whole proposal on one page (complete.html), ignoring c.tabs.
+export function renderPage(c, L, opts = {}) {
   const offerUrl = `https://${c.hostname}/`;
+  // c.header.brand === 'author': the top bar shows the author's MND identity (+ c.header.label) and the client logo
+  // moves to the hero; contact buttons are dropped (the reader already has the author's contact).
+  const authorBar = c.header?.brand === 'author';
+  const tabbed = !opts.full && c.tabs?.length;
   const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${L.months[m - 1]} ${y}`; };
   const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name] || ICONS.check}</svg>`;
 
@@ -61,12 +66,12 @@ export function renderPage(c, L) {
     <section class="hero" aria-labelledby="top-h">
       <div class="wrap hero-grid${s.image ? '' : ' no-visual'}">
         <div class="hero-text">
-          <p class="kicker">${esc(s.eyebrow)}</p>
+          ${authorBar && c.client.logo ? `<p class="client-for"><span>${esc(L.proposalFor)}</span><img src="${esc(c.client.logo.src)}" alt="${esc(c.client.name)}" width="${c.client.logo.width}" height="${c.client.logo.height}"></p>` : `<p class="kicker">${esc(s.eyebrow)}</p>`}
           <h1 id="top-h">${esc(s.heading)}</h1>
           <p class="lead">${esc(s.lead)}</p>
           <div class="hero-actions">
             ${s.primaryTarget ? `<a class="btn primary" href="#${esc(s.primaryTarget)}">${esc(s.primaryLabel || L.heroPrimary)}</a>` : ''}
-            <a class="btn ghost" href="#contact">${esc(L.contactButton)}</a>
+            ${authorBar ? '' : `<a class="btn ghost" href="#contact">${esc(L.contactButton)}</a>`}
           </div>
         </div>
         ${s.image ? `<div class="hero-visual">${browserFrame(s.image, 'tilt')}</div>` : ''}
@@ -174,7 +179,7 @@ export function renderPage(c, L) {
   // or contains, the URL target; the first panel shows when nothing is targeted. Browsers without :has() show
   // every panel, so the tab bar degrades to an in-page menu.
   let body, tabCss = '', tabBar = '';
-  if (c.tabs?.length) {
+  if (tabbed) {
     const byId = new Map(c.sections.map((s) => [s.id, s]));
     const inTab = new Set();
     const panels = c.tabs.map((t, i) => {
@@ -207,7 +212,7 @@ body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c
     body = renderSections(c.sections);
   }
 
-  const nav = c.tabs?.length ? '' : c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
+  const nav = tabbed ? '' : c.sections.filter((s) => s.nav && s.id !== 'contact').map((s) => `<a href="#${esc(s.id)}">${esc(s.nav)}</a>`).join('');
   const footer = (c.footer || L.footer).replace('{date}', longDate(c.dates.prepared)).replace('{client}', c.client.name);
 
   return { offerUrl, html: (css) => `<!doctype html>
@@ -219,7 +224,7 @@ body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="${esc(c.theme.brand)}">
 <title>${esc(c.title)}</title>
-<link rel="canonical" href="${esc(offerUrl)}">
+<link rel="canonical" href="${esc(opts.full ? offerUrl + 'complete' : offerUrl)}">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}${tabCss}</style>
@@ -228,9 +233,15 @@ body:not(:has(.tab-panel:target, .tab-panel :target)) .tabbar a:first-child, ${c
 <!--email_off-->
 <a class="skip" href="#main">${esc(L.skip)}</a>
 <header class="top"><div class="wrap top-inner">
-  <a class="wordmark${c.client.logo ? ' has-logo' : ''}" href="#top-h">${c.client.logo ? `<img src="${esc(c.client.logo.src)}" alt="${esc(c.client.name)}" width="${c.client.logo.width}" height="${c.client.logo.height}">` : esc(c.client.name)}</a>
+  ${authorBar
+    ? `<a class="wordmark author" href="#top-h"><img src="brand/mnd-mark.svg" alt="" width="34" height="34"><span><strong>${esc(c.author.name)}</strong>${c.header.label ? `<small>${esc(c.header.label)}</small>` : ''}</span></a>`
+    : `<a class="wordmark${c.client.logo ? ' has-logo' : ''}" href="#top-h">${c.client.logo ? `<img src="${esc(c.client.logo.src)}" alt="${esc(c.client.name)}" width="${c.client.logo.width}" height="${c.client.logo.height}">` : esc(c.client.name)}</a>`}
   <nav aria-label="${esc(L.navLabel)}">${nav}</nav>
-  <a class="btn small-btn" href="#contact">${esc(L.contactButton)}</a>
+  ${c.tabs?.length
+    ? (opts.full
+      ? `<a class="btn small-btn" href="./"><span class="long">${esc(L.tabsView)}</span><span class="short">${esc(L.tabsViewShort)}</span></a>`
+      : `<a class="btn small-btn" href="complete"><span class="long">${esc(L.fullProposal)}</span><span class="short">${esc(L.fullProposalShort)}</span></a>`)
+    : `<a class="btn small-btn" href="#contact">${esc(L.contactButton)}</a>`}
 </div>${tabBar}</header>
 <main id="main">
 ${body}

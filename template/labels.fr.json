@@ -23,5 +23,10 @@
   "tierPrice": "Prix",
   "signature": "Réalisé par Mbaye Ndiaye Diouf",
   "tabsLabel": "Parties de la proposition",
-  "tabNext": "Suivant :"
+  "tabNext": "Suivant :",
+  "proposalFor": "Proposition pour",
+  "fullProposal": "Proposition complète",
+  "fullProposalShort": "Tout lire",
+  "tabsView": "Version par onglets",
+  "tabsViewShort": "Onglets"
 }

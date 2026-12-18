@@ -233,3 +233,16 @@ section[id] { scroll-margin-top: 72px; }
 .tab-panel, .tab-panel section[id], .tab-panel .band { scroll-margin-top: 124px; }
 .tab-next { display: flex; justify-content: flex-end; padding-top: 8px; padding-bottom: 72px; }
 @media (max-width: 560px) { .top .tabbar a { padding: 0 12px; } .tab-next .btn { width: 100%; justify-content: center; } }
+
+/* Author identity in the top bar (c.header.brand = "author"); the client logo then sits in the hero. */
+.wordmark.author { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); letter-spacing: 0; }
+.wordmark.author img { height: 34px; width: 34px; border-radius: 8px; }
+.wordmark.author span { display: flex; flex-direction: column; line-height: 1.2; }
+.wordmark.author strong { font-size: 16px; font-weight: 700; }
+.wordmark.author small { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.client-for { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; color: var(--muted); font-size: 15px; font-weight: 500; }
+.client-for img { height: 40px; width: auto; }
+.small-btn .short { display: none; }
+@media (max-width: 420px) { .small-btn .long { display: none; } .small-btn .short { display: inline; } }
+.client-for span { white-space: nowrap; }
+@media (max-width: 420px) { .client-for { gap: 10px; font-size: 14px; } .client-for img { height: 32px; } }

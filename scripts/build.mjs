@@ -83,6 +83,8 @@ ${body}
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   html = renderPage(c, L).html(css);
+  // Tabbed pages also get the whole proposal on one page, served by Pages at /complete.
+  if (c.tabs?.length) writeFileSync(join(out, 'complete.html'), renderPage(c, L, { full: true }).html(css));
   cpSync(join(root, 'template', 'fonts'), join(out, 'fonts'), { recursive: true });
 }
 writeFileSync(join(out, 'index.html'), html);
@@ -101,7 +103,9 @@ writeFileSync(join(out, '_headers'), `/*
 `);
 
 // Safety checks on the output.
-if (!readFileSync(join(out, 'index.html'), 'utf8').includes('<meta name="robots" content="noindex, nofollow">')) fail('Built page is missing the noindex meta tag');
+for (const f of readdirSync(out).filter((x) => x.endsWith('.html'))) {
+  if (!readFileSync(join(out, f), 'utf8').includes('<meta name="robots" content="noindex, nofollow">')) fail(`Built page ${f} is missing the noindex meta tag`);
+}
 for (const other of available.filter((x) => x !== client)) {
   if (existsSync(join(out, other))) fail(`Output contains a folder named after another client: ${other}`);
 }

@@ -13,6 +13,10 @@
       "height": 76
     }
   },
+  "header": {
+    "brand": "author",
+    "label": "Proposition Soleya"
+  },
   "author": {
     "name": "Mbaye Ndiaye Diouf",
     "role": "Génie informatique, DAUST",
