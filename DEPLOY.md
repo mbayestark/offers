@@ -22,6 +22,9 @@ so editing one client does not redeploy the others.
 Project → Custom domains → Set up a custom domain → `<name>.offers.mbayediouf.com`.
 From the dashboard, Cloudflare creates `CNAME <name>.offers → <name>-offers.pages.dev` (proxied).
 (Through the API the domain is added but the CNAME is not: create it yourself, or the domain stays "CNAME record not set".)
+If it still says "CNAME record not set" several minutes after the record exists, remove the custom domain and add it
+again: that restarts the check (Soleya, 17 Dec 2026). Adding a variable in the dashboard can drop `CLIENT`: check it is
+still there before redeploying.
 
 ## 3. Certificate check
 The zone's free Universal certificate covers `mbayediouf.com` and `*.mbayediouf.com` only, so two-level names like

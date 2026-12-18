@@ -15,4 +15,4 @@ New client: [NEW-CLIENT.md](NEW-CLIENT.md). Cloudflare: [DEPLOY.md](DEPLOY.md).
 |---|---|---|---|
 | cifod | cifod.offers.mbayediouf.com | cifod-offers | password (`OFFER_PASSWORD`) |
 | dpgi | dpgi.offers.mbayediouf.com | dpgi-offers | password (`OFFER_PASSWORD`) |
-| soleya | soleya.offers.mbayediouf.com | not created yet | to set up |
+| soleya | soleya.offers.mbayediouf.com | soleya-offers | password (`OFFER_PASSWORD`) |
