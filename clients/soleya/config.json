@@ -134,7 +134,7 @@
         {
           "name": "Vitrine",
           "tagline": "Être trouvé et recevoir des demandes.",
-          "price": "150 000 FCFA",
+          "price": "200 000 FCFA",
           "items": [
             "Site adapté au téléphone, à la tablette et à l’ordinateur",
             "Adresse sécurisée (HTTPS) et hébergement",
@@ -151,7 +151,7 @@
           "name": "Agence",
           "tagline": "Publier vite et répondre plus vite.",
           "recommended": true,
-          "price": "400 000 FCFA",
+          "price": "450 000 FCFA",
           "items": [
             "Tout le niveau Vitrine",
             "Espace d’administration : vous ajoutez, modifiez et retirez vos biens",
@@ -167,7 +167,7 @@
         {
           "name": "Plateforme",
           "tagline": "Ne perdre aucune demande.",
-          "price": "À partir de 800 000 FCFA",
+          "price": "À partir de 850 000 FCFA",
           "items": [
             "Tout le niveau Agence",
             "Suivi des clients et des demandes (CRM)",
@@ -421,7 +421,7 @@
       "items": [
         {
           "label": "Prix de création",
-          "value": "Vitrine 200 000 FCFA · Agence 400 000 FCFA · Plateforme à partir de 800 000 FCFA"
+          "value": "Vitrine 200 000 FCFA · Agence 450 000 FCFA · Plateforme à partir de 850 000 FCFA"
         },
         {
           "label": "Délais",
